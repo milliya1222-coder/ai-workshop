@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>課前準備｜訂閱 Claude ＋ 裝好 Claude Code</title>
+<title>課前準備｜把 Claude 準備好</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lesson-v2.css">
@@ -10,74 +10,62 @@
   <img src="logo.png" alt="欣妙在陪你">
   <div class="badge">一對一陪跑 ・ 課前準備</div>
   <h1>先把工具準備好</h1>
-  <p>訂閱 Claude ＋ 裝好 Claude Code ——<br>第一堂我們就能直接開始建妳的資料庫 🌿</p>
+  <p>訂閱 Claude ＋ 裝一個桌面版 App ——<br>第一堂我們就能直接開始建妳的資料庫 🌿</p>
 </div>
 
 <div class="wrap">
 
   <div class="intro">
-    <p>這一份不難，<strong>照著點、照著貼就好</strong>。</p>
-    <p style="margin-top:10px">大概 15–20 分鐘。<strong>任何一步卡住，截圖敲我，我陪妳弄</strong> —— 我都在 💛</p>
+    <p>這一份不難，<strong>照著點就好</strong> —— 不用碰黑黑的終端機、不用打任何指令。</p>
+    <p style="margin-top:10px">大概 15 分鐘。<strong>任何一步卡住，截圖敲我，我陪妳弄，我都在</strong> 💛</p>
   </div>
 
   <div class="warn">
     <b>🎒 妳只需要</b><br>
     ・一台<b>電腦</b>（Mac 或 Windows 都可以）<br>
     ・一張能<b>線上刷卡</b>的信用卡（訂閱用，約 US$20／月）<br>
-    ・15–20 分鐘，安靜一點的時間
+    ・15 分鐘，安靜一點的時間
   </div>
 
-  <h2>// 跟著做，五步就好</h2>
+  <h2>// 跟著做，四步就好</h2>
 
   <div class="step">
     <div class="h"><div class="n">1</div><h3>註冊一個 Claude 帳號</h3></div>
     <p>打開 <code class="inl">claude.ai</code> → 點 <b>Sign up</b>。</p>
     <p style="margin-top:8px">最簡單：直接用<b>妳的 Google 帳號</b>登入（按「Continue with Google」），不用另外記密碼。</p>
-    <div class="tip">記一下：<b>用哪個帳號登入，之後都要用同一個</b>（手機、電腦都是它）。建議用妳常用的那個 Google。</div>
+    <div class="tip">記一下：<b>用哪個帳號登入，之後都用同一個</b>（電腦、手機都是它）。建議用妳常用的那個 Google。</div>
   </div>
 
   <div class="step">
     <div class="h"><div class="n">2</div><h3>訂閱 Claude Pro</h3></div>
-    <p>登入後，左下角頭像／選單找到 <b>Upgrade / 升級</b> → 選 <b>Pro</b>（約 US$20／月）→ 填信用卡。</p>
-    <div class="warn"><b>⚠️ 海外刷卡常被銀行擋。</b>如果刷不過，不是妳的問題 —— 先打電話或用 App 跟銀行說「我要刷一筆國外網路訂閱」解除擋卡，再刷一次就好。<b>真的卡住就先跳過，敲我，我們上課一起弄。</b></div>
+    <p>登入後，左下角頭像／選單找到 <b>Upgrade／升級</b> → 選 <b>Pro</b>（約 US$20／月）→ 填信用卡。</p>
+    <div class="warn"><b>⚠️ 為什麼一定要訂？</b>免費版<b>不能用</b>我們要上的 Claude Code。所以這步要先弄好。<br><br>
+    <b>海外刷卡常被銀行擋</b> —— 如果刷不過，不是妳的問題。先打給銀行或用 App 說「我要刷一筆國外網路訂閱」解除擋卡，再刷一次。真的卡住就先跳過，敲我，上課一起弄。</div>
   </div>
 
   <div class="step">
-    <div class="h"><div class="n">3</div><h3>裝 Claude Code（照妳的電腦挑一邊）</h3></div>
-    <p>Claude Code 是讓 Claude <b>直接在妳電腦裡幫妳做事</b>的工具。要用到一個<b>黑黑的視窗</b>（叫「終端機」）—— 別緊張，妳只要<b>複製、貼上、按 Enter</b> 就好。</p>
-    <div class="os">
-      <div class="card">
-        <h4>🍎 Mac</h4>
-        <ol>
-          <li>打開「<b>終端機</b>」：按 <code class="inl">⌘ + 空白鍵</code> 搜「終端機」</li>
-          <li>貼這一行，按 Enter：<br><code class="inl">curl -fsSL https://claude.ai/install.sh | bash</code></li>
-          <li>跑完（會跑一堆字，正常）→ <b>關掉終端機、再重開</b></li>
-        </ol>
-      </div>
-      <div class="card">
-        <h4>🪟 Windows</h4>
-        <ol>
-          <li>開始功能表搜「<b>PowerShell</b>」打開它</li>
-          <li>貼這一行，按 Enter：<br><code class="inl">irm https://claude.ai/install.ps1 | iex</code></li>
-          <li>跑完 → <b>關掉 PowerShell、再重開</b></li>
-        </ol>
-      </div>
-    </div>
-    <div class="tip"><b>那個黑視窗不可怕。</b>它只是「另一種跟電腦說話的方式」—— 不用滑鼠、用打字。跑出一堆英文是正常的，讓它跑完就好 🌿</div>
+    <div class="h"><div class="n">3</div><h3>下載、安裝 Claude 桌面版 App</h3></div>
+    <p>這一步<b>就跟平常裝一個 App 一樣</b>，不用碰終端機 🌿</p>
+    <ol style="margin-top:8px">
+      <li>打開 <code class="inl">claude.com/download</code></li>
+      <li>點<b>下載</b>（Mac 選 Mac 版、Windows 選 Windows 版，它會自己標好）</li>
+      <li>下載好後<b>雙擊打開安裝</b> —— Mac 把它拖進「應用程式」；Windows 一直按「下一步」就好</li>
+    </ol>
+    <div class="tip"><b>好消息：</b>這個桌面版 App <b>本身就內建了 Claude Code</b> —— 妳不用再另外裝什麼、也不用開黑視窗。裝好這一個就夠了 ✨</div>
   </div>
 
   <div class="step">
-    <div class="h"><div class="n">4</div><h3>打開 Claude Code、登入</h3></div>
-    <p>在那個黑視窗裡，打 <code class="inl">claude</code> 按 Enter。</p>
-    <p style="margin-top:8px">第一次它會要妳登入 → 照指示，用<b>第 1 步同一個帳號</b>登入就好（它會自動開瀏覽器讓妳按同意）。</p>
-  </div>
-
-  <div class="step">
-    <div class="h"><div class="n">5</div><h3>跟它說一聲哈囉</h3></div>
-    <p>登入好之後，直接打字跟它說話，貼這句試試：</p>
+    <div class="h"><div class="n">4</div><h3>打開 App、登入、找到「Code」</h3></div>
+    <ol>
+      <li>打開剛剛裝好的 <b>Claude App</b></li>
+      <li>用<b>第 1 步同一個帳號</b>登入</li>
+      <li>看<b>上方（或左邊）的分頁</b>，點 <b>「Code」</b>那一個</li>
+    </ol>
+    <p style="margin-top:12px">進到 Code 之後，跟它說一聲哈囉，貼這句試試：</p>
     <div class="prompt"><span class="tag">貼進去試試</span>哈囉！我是來上一對一 AI 課的，等一下要建我自己的資料庫。
 先跟我打個招呼，用一句話告訴我你可以怎麼幫我 🌿</div>
     <p style="margin-top:10px">它有回妳，就代表 <b>全部都準備好了</b> 🎉</p>
+    <div class="tip"><b>它要動妳電腦裡的東西前，會先問妳</b> —— 畫面上會跳出「同意 / 不同意」的<b>按鈕</b>，按一下就好，不用打任何指令。</div>
   </div>
 
   <div class="stuck">
@@ -86,15 +74,15 @@
       <li><b>刷卡一直失敗</b> → 先跟銀行解除國外網路刷卡限制；真的不行就先跳過，上課一起弄</li>
       <li><b>🍎 Mac 說「無法打開，來自身分不明的開發者」</b> → 系統設定 → 隱私權與安全性 → 往下找到它 → 按「仍要打開」</li>
       <li><b>🪟 Windows 跳藍色「已保護您的電腦」</b> → 點「其他資訊」→「仍要執行」</li>
-      <li><b>貼了指令沒反應／報錯</b> → 截圖給我，不要刪東西，我看一眼就知道</li>
-      <li><b>打 claude 說找不到</b> → 關掉黑視窗再重開一次（第 3 步跑完一定要重開）</li>
+      <li><b>找不到「Code」分頁</b> → 確認 App 更新到最新版、而且已經登入；還是沒有就截圖給我</li>
+      <li><b>看到「終端機」或要我打指令</b> → 我們這堂<b>不用</b>那個，用 Code 分頁就好。看到不用理它 🌿</li>
     </ul>
   </div>
 
   <div class="hw">
     <h3>📝 後天上課前</h3>
     <ul>
-      <li>把上面<b>五步做到能跟它說哈囉</b>（卡在哪一步都沒關係，做到哪算哪）</li>
+      <li>把上面<b>四步做到能在 Code 分頁跟它說哈囉</b>（卡在哪一步都沒關係，做到哪算哪）</li>
       <li>先想一想：<b>妳最想讓這個「資料庫」幫妳記住、幫妳產出什麼？</b>（個案？素材？客戶？）</li>
     </ul>
     <p style="margin-top:12px" class="muted">想不清楚也完全沒關係，那正是第一堂我們一起做的事 🌷</p>
