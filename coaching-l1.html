@@ -4,6 +4,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lesson-v2.css">
+<style>
+  .ck-box{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:20px 26px;backdrop-filter:blur(8px)}
+  .ck{display:flex;align-items:flex-start;gap:14px;padding:12px 0;cursor:pointer;border-bottom:1px solid var(--hair)}
+  .ck:last-of-type{border-bottom:none}
+  .ck input{display:none}
+  .ck .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--panel-line);
+    display:flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;background:var(--bg2)}
+  .ck input:checked+.box{background:var(--rose);border-color:var(--rose)}
+  .ck .box::after{content:"✓";color:#FFF8EE;font-size:15px;font-weight:700;opacity:0;transition:.2s}
+  .ck input:checked+.box::after{opacity:1}
+  .ck .t{font-size:1.02rem;line-height:1.7}
+  .ck .t b{color:var(--rose);font-weight:600;margin-right:2px}
+  .ck .t small{display:block;color:var(--muted);font-size:.9rem;font-weight:300}
+  .ck input:checked~.t b{color:var(--muted)}
+  .ck-done{margin-top:14px;padding-top:14px;border-top:1px dashed var(--hair);color:var(--gold-deep);
+    font-weight:500;text-align:center}
+</style>
 </head><body>
 
 <div class="top wrap">
@@ -29,6 +46,16 @@
       <li>把 <b>Google、Canva</b> 接上去</li>
     </ul>
     <p class="fin">帶走：一份會越來越懂妳的 AI ＋ 接好的工具。</p>
+  </div>
+
+  <h2>// 介面四大重點（找到一個就打勾 ✓）</h2>
+  <p class="muted" style="margin:-4px 0 12px">認得這四塊，妳就會用介面了 —— 上課邊找邊勾 🌿</p>
+  <div class="ck-box">
+    <label class="ck"><input type="checkbox" data-k="l1c1"><span class="box"></span><span class="t"><b>① Code 分頁</b>在上方，點進去就是我們的工作區<small>找到並點進去了</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l1c2"><span class="box"></span><span class="t"><b>② 資料夾（它的桌子）</b>「開啟資料夾」挑一個，它只在這裡做事<small>開好一個資料夾了</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l1c3"><span class="box"></span><span class="t"><b>③ 打字框</b>在下面交代事情，用說的也行，按 Enter<small>跟它說過一句話了</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l1c4"><span class="box"></span><span class="t"><b>④ 同意按鈕</b>它動東西前會問妳，看一眼 → 按同意<small>按過一次「同意」了</small></span></label>
+    <p class="ck-done" hidden>🎉 四個都勾了 —— 妳已經會用這個介面了！</p>
   </div>
 
   <h2>// 跟著做</h2>
@@ -122,4 +149,22 @@
   <img src="logo.png" alt="欣妙在陪你">
   一對一 AI 陪跑 ・ 第 1 堂　|　陪妳把妳的真與愛傳遞出去 💛
 </footer>
+<script>
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll('.ck input'));
+    var done=document.querySelector('.ck-done');
+    function sync(){
+      var all=boxes.length>0 && boxes.every(function(b){return b.checked});
+      if(done) done.hidden=!all;
+    }
+    boxes.forEach(function(b){
+      try{ if(localStorage.getItem('ckl1_'+b.dataset.k)==='1') b.checked=true; }catch(e){}
+      b.addEventListener('change',function(){
+        try{ localStorage.setItem('ckl1_'+b.dataset.k, b.checked?'1':'0'); }catch(e){}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>
 </body></html>
