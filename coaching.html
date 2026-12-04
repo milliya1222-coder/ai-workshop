@@ -167,6 +167,36 @@
   .show a.play .go{margin-top:8px;font-size:.86rem;color:var(--tan);border:1px solid rgba(217,188,148,.45);border-radius:999px;padding:7px 18px}
   @media(max-width:600px){.show{grid-template-columns:1fr}.show .s img{height:auto}}
 
+  /* ───── stats ───── */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0}
+  .stats .st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 14px;box-shadow:var(--shadow-sm);text-align:center}
+  .stats .st .nm{font-family:"Noto Serif TC",serif;font-size:2.15rem;font-weight:700;color:var(--accent);line-height:1}
+  .stats .st .lb{color:var(--muted);font-size:.86rem;margin-top:8px;line-height:1.5}
+  @media(max-width:560px){.stats{gap:9px}.stats .st{padding:18px 7px}.stats .st .nm{font-size:1.68rem}.stats .st .lb{font-size:.78rem}}
+
+  /* ───── faq ───── */
+  .faq{display:flex;flex-direction:column;gap:12px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 24px;font-family:"Noto Serif TC",serif;font-weight:600;font-size:1.05rem;
+    color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pl{flex:0 0 auto;width:24px;color:var(--accent);transition:transform .25s ease;font-size:1.4rem;line-height:1;text-align:center}
+  .faq details[open] summary .pl{transform:rotate(45deg)}
+  .faq .ans{padding:0 24px 20px;color:var(--muted);font-size:.99rem;line-height:1.9}
+  .faq .ans b{color:var(--accent);font-weight:500}
+
+  /* ───── sticky mobile cta ───── */
+  .mcta{display:none}
+  @media(max-width:600px){
+    .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+      padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+      background:rgba(247,241,232,.93);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+      box-shadow:0 -10px 30px -18px rgba(58,46,38,.45)}
+    .mcta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#FBF5EC;
+      text-decoration:none;font-weight:500;border-radius:999px;padding:14px;font-size:1.02rem;letter-spacing:.03em}
+    body{padding-bottom:74px}
+  }
+
   /* ───── reveal ───── */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
@@ -196,6 +226,12 @@
     <span class="q">“</span>
     <p class="big">不用變成工程師，<br>我們用妳自己的工作當教材。</p>
     <p class="small">每一堂都只處理妳的東西，進度跟著妳走。</p>
+  </div>
+
+  <div class="stats reveal" style="margin-top:22px">
+    <div class="st"><div class="nm">2 梯</div><div class="lb">團體課走過</div></div>
+    <div class="st"><div class="nm">13 位</div><div class="lb">姊妹的真實回饋</div></div>
+    <div class="st"><div class="nm">0 人</div><div class="lb">來的時候會寫程式</div></div>
   </div>
 
   <section>
@@ -303,6 +339,25 @@
   </section>
 
   <section>
+    <div class="sh reveal"><span class="kicker">Before you ask</span><h2>我先替妳說說看</h2><div class="rule"></div></div>
+    <p class="lead reveal">來之前，姊妹們最常卡住的幾件事 —— 這些我都懂。</p>
+    <div class="faq">
+      <details class="reveal"><summary>我完全不會寫程式，可以嗎？<span class="pl">+</span></summary>
+        <div class="ans">可以。走過的姊妹，<b>來的時候沒有一個會寫程式</b>。妳負責說出妳想要什麼，剩下的我們一起弄 —— 這堂課本來就是為「不會」的妳開的。</div></details>
+      <details class="reveal"><summary>我不知道怎麼跟 AI 開口、要給它什麼。<span class="pl">+</span></summary>
+        <div class="ans">這正是我陪妳的地方。第 1 堂就是帶妳把「<b>怎麼說、給它什麼</b>」練成習慣，不是丟一堆指令要妳背。妳會發現，用妳平常講話的方式就行。</div></details>
+      <details class="reveal"><summary>英文看不懂，會不會卡住？<span class="pl">+</span></summary>
+        <div class="ans">全程中文。偶爾跳出來的那串英文授權頁，我會告訴妳<b>那是什麼、該點哪裡</b>，妳不用自己猜。</div></details>
+      <details class="reveal"><summary>我怕跟不上、怕拖到進度。<span class="pl">+</span></summary>
+        <div class="ans">沒有進度要追。一對一的意思就是 —— <b>跟著妳的步調走</b>，卡住就停下來一起弄。這裡只有妳一個人，不會被誰比下去。</div></details>
+      <details class="reveal"><summary>把我的資料交給 AI，安全嗎？<span class="pl">+</span></summary>
+        <div class="ans">妳接的是<b>自己的帳號、自己的東西</b>，隨時能收回授權。第 1 堂我們就會把界線說清楚，哪些給、哪些不給，由妳決定。</div></details>
+      <details class="reveal"><summary>課上完，就沒人問了嗎？<span class="pl">+</span></summary>
+        <div class="ans">課程期間，LINE 隨時問。結業後我也還在 —— <b>別一個人卡著</b>，有需要找我就好。</div></details>
+    </div>
+  </section>
+
+  <section>
     <div class="sh reveal"><span class="kicker">How to start</span><h2>怎麼開始</h2><div class="rule"></div></div>
     <div class="flow reveal">
       <div class="node"><span class="st">STEP 1</span><b>填申請</b></div>
@@ -326,6 +381,10 @@
   欣妙在陪你 ・ Birth with Milliya<br>陪妳把妳的真與愛傳遞出去 💛
   <div class="ln">有問題，加我官方 LINE：<a href="https://line.me/R/ti/p/@859uhxmv">@birthwithmilliya</a></div>
 </footer>
+
+<div class="mcta">
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">我想聊聊・填申請（這季只收 5–6 位）</a>
+</div>
 
 <script>
   (function(){
