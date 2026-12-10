@@ -1,0 +1,231 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一對一・第 2 堂｜做出妳的網頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-v2.css">
+<style>
+  .ck-box{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:20px 26px;backdrop-filter:blur(8px)}
+  .ck{display:flex;align-items:flex-start;gap:14px;padding:12px 0;cursor:pointer;border-bottom:1px solid var(--hair)}
+  .ck:last-of-type{border-bottom:none}
+  .ck input{display:none}
+  .ck .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--panel-line);
+    display:flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;background:var(--bg2)}
+  .ck input:checked+.box{background:var(--rose);border-color:var(--rose)}
+  .ck .box::after{content:"✓";color:#FFF8EE;font-size:15px;font-weight:700;opacity:0;transition:.2s}
+  .ck input:checked+.box::after{opacity:1}
+  .ck .t{font-size:1.02rem;line-height:1.7}
+  .ck .t b{color:var(--rose);font-weight:600;margin-right:2px}
+  .ck .t small{display:block;color:var(--muted);font-size:.9rem;font-weight:300}
+  .ck input:checked~.t b{color:var(--muted)}
+  .ck-done{margin-top:14px;padding-top:14px;border-top:1px dashed var(--hair);color:var(--gold-deep);
+    font-weight:500;text-align:center}
+  .ref{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:22px 26px;margin:14px 0;backdrop-filter:blur(8px)}
+  .ref h4{margin:0 0 10px;font-family:'Noto Serif TC',serif;color:var(--gold-deep);font-size:1.12rem}
+  .ref ul{margin:0;padding-left:20px}
+  .ref li{padding:4px 0;line-height:1.7}
+  .ref li b{color:var(--rose);font-weight:600}
+  .say{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .say span{background:var(--bg2);border:1px solid var(--hair);border-radius:999px;padding:5px 14px;font-size:.92rem;color:var(--ink)}
+</style>
+</head><body>
+
+<div class="top wrap">
+  <img src="logo.png" alt="欣妙在陪你">
+  <div class="badge">一對一陪跑 ・ 第 2 堂</div>
+  <h1>做出妳的網頁</h1>
+  <p>今天做一個<strong>看得到、能傳出去</strong>的東西 ——<br>妳自己的一頁式網站。不用會寫程式，用說的，它幫妳做 🌿</p>
+</div>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p>第一堂它已經<strong>開始懂妳</strong>了。</p>
+    <p style="margin-top:10px">今天我們把那份理解，變成一個<strong>別人也看得到的東西</strong> —— 妳的品牌門面。做完，妳手上就有一個<strong>能直接傳給別人</strong>的網址 🌱</p>
+  </div>
+
+  <h2>// 今天我們會做的</h2>
+  <div class="today">
+    <ul>
+      <li>想清楚網頁要讓人看到 <b>什麼</b></li>
+      <li>讓 Claude 做出 <b>第一版</b></li>
+      <li>用 <b>「說的」</b> 改到妳喜歡</li>
+      <li>放上妳的 <b>照片與文字</b></li>
+      <li><b>上線</b>，拿到專屬網址</li>
+    </ul>
+    <p class="fin">帶走：一個能直接傳給別人看的網站連結。</p>
+  </div>
+
+  <h2>// 一頁式網站的五塊（想好一塊就打勾 ✓）</h2>
+  <p class="muted" style="margin:-4px 0 12px">動手前先想清楚「要放什麼」—— 這五塊就是妳的骨架。上課邊想邊勾 🌿</p>
+  <div class="ck-box">
+    <label class="ck"><input type="checkbox" data-k="l2b1"><span class="box"></span><span class="t"><b>① 開場（Hero）</b>一句話說妳是誰、為誰做什麼<small>想好那一句了</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l2b2"><span class="box"></span><span class="t"><b>② 關於妳</b>妳的故事、為什麼走這條路<small>大概知道要寫什麼了</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l2b3"><span class="box"></span><span class="t"><b>③ 妳提供什麼</b>服務／內容，清楚好讀<small>列得出來了</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l2b4"><span class="box"></span><span class="t"><b>④ 見證或作品</b>讓人信任（有就放，沒有先略過）<small>想好放什麼／先略過</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l2b5"><span class="box"></span><span class="t"><b>⑤ 怎麼找到妳</b>LINE／表單／IG —— 一定要有<small>決定好聯絡方式了</small></span></label>
+    <p class="ck-done" hidden>🎉 五塊都想好了 —— 妳的網站有骨架了，剩下交給它做！</p>
+  </div>
+
+  <h2>// 跟著做</h2>
+
+  <div class="step">
+    <div class="h"><div class="n">1</div><h3>先想清楚要放什麼</h3></div>
+    <p>先別急著做。讓它<b>當訪談者</b>，把上面五塊一題一題問出來，整理成一份內容檔。貼這段：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>我要做一個一頁式的個人網站。先別動手。
+請你先當我的訪談者，用溫暖好聊的方式，一次問我一題：
+1. 一句話，我是誰、為誰做什麼？
+2. 我的故事／為什麼走這條路？
+3. 我提供哪些服務或內容？
+4. 有沒有想放的見證或作品？（沒有就先略過）
+5. 想讓人怎麼找到我？（LINE／表單／IG）
+全部問完，整理成一份「網站內容.md」存進這個資料夾。
+好了就問我第 1 題。</div>
+    <div class="why">💛 有第一堂的「我的背景.md」墊底，它問起來會更懂妳。想到什麼說什麼，不用完美。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">2</div><h3>讓它做出第一版</h3></div>
+    <p>內容有了，就讓它動手。貼這段：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>根據「我的背景.md」和「網站內容.md」，幫我做一個一頁式網站（index.html）。
+風格：溫暖、柔和、留白多、好讀，手機上也要好看。
+要有這幾塊：開場自我介紹、關於我、我提供的服務、怎麼聯絡我。
+做好之後用瀏覽器打開給我看。</div>
+    <div class="tip">第一版一定不會完美 —— 這很正常。<b>它是拿來改的，不是拿來一次到位的。</b></div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">3</div><h3>看，然後用「說的」改</h3></div>
+    <p>打開看一看，哪裡不對就<b>用說的告訴它</b>。像這樣講就會改：</p>
+    <div class="say">
+      <span>主色改成大地色／柔粉</span>
+      <span>「關於我」這段太長，改短、再溫暖一點</span>
+      <span>字再大一點</span>
+      <span>把「怎麼找到我」放到最上面</span>
+      <span>加一塊「常見問題」</span>
+      <span>這裡留白多一點，不要擠</span>
+    </div>
+    <div class="why">💛 一句一句改，改到妳一打開就覺得「對，這就是我」為止。它不會累，妳慢慢來。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">4</div><h3>放上妳的照片與素材</h3></div>
+    <p>把想放的照片<b>拖進資料夾</b>，然後用說的告訴它放哪：</p>
+    <div class="prompt"><span class="tag">貼進去試試</span>我把一張照片 about.jpg 放進資料夾了，幫我放在「關於我」那段旁邊，圓角、柔和一點。</div>
+    <div class="tip">挑照片不用精修 —— <b>柔和、有光、有妳</b>就好。側臉、手、背影、工作中的樣子都很耐看。（下一堂我們會學怎麼請它幫忙做圖。）</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">5</div><h3>上線，拿到專屬網址</h3></div>
+    <p>最後一步，把它變成一個<b>真的能傳出去的網址</b>。貼這段，它會一步一步帶妳：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>幫我把這個網站免費上線（用 GitHub Pages）。
+請一步一步帶我做，需要我自己操作或登入的地方就停下來，用白話告訴我要點哪裡。
+上線好之後，把我的網址給我。</div>
+    <div class="tip">GitHub Pages 是<b>免費</b>的網站空間。它會給妳一個像 <code class="inl">妳的名字.github.io</code> 的網址 —— 這就是妳第一個能傳出去的作品 🌷 以後想改，改完再跟它說「幫我重新上線」就好。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">6</div><h3>手機打開，傳給一個人看</h3></div>
+    <p>在<b>手機</b>打開妳的網址，傳給一個朋友、或傳給我。</p>
+    <div class="why">💛 第一次把自己的作品傳出去，會有點害羞 —— 那個害羞，就是它開始是真的了 🌱</div>
+  </div>
+
+  <h2>// 補充資料（隨時回來查）</h2>
+
+  <div class="ref">
+    <h4>📐 一頁式網站的黃金結構</h4>
+    <ul>
+      <li><b>開場 Hero</b>：一句話 + 一張照片，三秒內讓人知道「這是誰、能幫我什麼」</li>
+      <li><b>關於妳</b>：短短一段故事，比履歷更能讓人記得妳</li>
+      <li><b>妳提供什麼</b>：服務分點列，每點一句話說清楚</li>
+      <li><b>見證／作品</b>：別人的一句話，比妳自誇一百句有用</li>
+      <li><b>怎麼找到妳</b>：放最明顯的地方，一個按鈕就能聯絡（LINE／表單）</li>
+    </ul>
+  </div>
+
+  <div class="ref">
+    <h4>🎨 形容「風格」的詞（照抄給它也行）</h4>
+    <p class="muted" style="margin:0 0 8px">不知道怎麼描述想要的感覺？挑幾個詞丟給它就懂：</p>
+    <div class="say">
+      <span>溫暖</span><span>柔和</span><span>療癒</span><span>大地色</span><span>低飽和</span>
+      <span>留白多</span><span>日系</span><span>手寫感</span><span>植物／自然</span><span>簡約乾淨</span><span>溫柔的襯線字</span>
+    </div>
+  </div>
+
+  <div class="ref">
+    <h4>🗣 「跟它這樣說就會改」常用句</h4>
+    <ul>
+      <li>把<b>主色</b>換成 ___（顏色／大地色／柔粉…）</li>
+      <li>這段<b>字太小／太擠</b>，放大、間距拉開</li>
+      <li>把 ___ 這塊<b>搬到最上面／刪掉</b></li>
+      <li>幫我<b>加一塊</b> ___（常見問題／見證／報名）</li>
+      <li>手機上 ___ 跑版了，<b>幫我修到手機也好看</b></li>
+      <li>這段文字<b>幫我改得更像我</b>（溫暖、有骨、不要太官方）</li>
+    </ul>
+  </div>
+
+  <div class="ref">
+    <h4>🌐 上線小知識</h4>
+    <ul>
+      <li><b>網址長怎樣？</b>GitHub Pages 會給妳 <code class="inl">名字.github.io</code> 這種免費網址</li>
+      <li><b>之後想改？</b>直接跟 Claude 說要改什麼 → 改完說「幫我重新上線」</li>
+      <li><b>更新要等一下</b>：按上線後約 1～2 分鐘才會看到，先別緊張</li>
+      <li><b>想用自己的網域</b>（像 www.妳的名字.com）？之後想做再跟我說，我帶妳接 🌿</li>
+    </ul>
+  </div>
+
+  <div class="stuck">
+    <h3>🆘 卡住了？</h3>
+    <ul>
+      <li><b>它做出來一片空白／很醜</b> → 直接說「這版我不喜歡，幫我重做一版，風格 ___」</li>
+      <li><b>照片放不進去</b> → 確認照片真的在資料夾裡，再把檔名唸給它聽</li>
+      <li><b>上線卡在登入 GitHub</b> → 截圖傳我，這步我陪妳過</li>
+      <li><b>改一改越改越亂</b> → 說「回到上一個版本」，它能幫妳退回去</li>
+    </ul>
+  </div>
+
+  <div class="hw">
+    <h3>📝 這週的小任務</h3>
+    <ul>
+      <li>把網址傳給 <b>3 個人</b>看，收一句他們的感覺</li>
+      <li>想一個<b>還沒放上去</b>、但妳想加的東西（一張照片、一句介紹、一個見證）</li>
+      <li>有空就繼續用語音餵它一點自己的東西 —— 下一堂做貼文會用到 🌷</li>
+    </ul>
+  </div>
+
+  <div class="today" style="margin-top:28px">
+    <p><b>下一堂 ・ 個案輸出＋貼文</b></p>
+    <p style="margin-top:10px" class="muted">用<b>一句話</b>，讓它幫妳產出一篇像妳的貼文／個案 —— 開始<b>穩定地對外說話</b>，不再卡在「不知道發什麼」🌷</p>
+  </div>
+
+  <div class="help">
+    <h3>我都在，別一個人卡著 💛</h3>
+    <p>任何一步卡住，截圖傳我，我陪妳弄。</p>
+    <p style="margin-top:12px">加我官方 LINE：<a href="https://line.me/R/ti/p/@859uhxmv">@birthwithmilliya</a></p>
+  </div>
+
+</div>
+
+<footer>
+  <img src="logo.png" alt="欣妙在陪你">
+  一對一 AI 陪跑 ・ 第 2 堂　|　陪妳把妳的真與愛傳遞出去 💛
+</footer>
+<script>
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll('.ck input'));
+    var done=document.querySelector('.ck-done');
+    function sync(){
+      var all=boxes.length>0 && boxes.every(function(b){return b.checked});
+      if(done) done.hidden=!all;
+    }
+    boxes.forEach(function(b){
+      try{ if(localStorage.getItem('ckl2_'+b.dataset.k)==='1') b.checked=true; }catch(e){}
+      b.addEventListener('change',function(){
+        try{ localStorage.setItem('ckl2_'+b.dataset.k, b.checked?'1':'0'); }catch(e){}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>
+</body></html>
