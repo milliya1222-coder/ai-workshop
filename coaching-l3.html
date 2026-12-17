@@ -1,0 +1,241 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一對一・第 3 堂｜把重複的事，變成一句話</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-v2.css">
+<style>
+  .ck-box{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:20px 26px;backdrop-filter:blur(8px)}
+  .ck{display:flex;align-items:flex-start;gap:14px;padding:12px 0;cursor:pointer;border-bottom:1px solid var(--hair)}
+  .ck:last-of-type{border-bottom:none}
+  .ck input{display:none}
+  .ck .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--panel-line);
+    display:flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;background:var(--bg2)}
+  .ck input:checked+.box{background:var(--rose);border-color:var(--rose)}
+  .ck .box::after{content:"✓";color:#FFF8EE;font-size:15px;font-weight:700;opacity:0;transition:.2s}
+  .ck input:checked+.box::after{opacity:1}
+  .ck .t{font-size:1.02rem;line-height:1.7}
+  .ck .t b{color:var(--rose);font-weight:600;margin-right:2px}
+  .ck .t small{display:block;color:var(--muted);font-size:.9rem;font-weight:300}
+  .ck input:checked~.t b{color:var(--muted)}
+  .ck-done{margin-top:14px;padding-top:14px;border-top:1px dashed var(--hair);color:var(--gold-deep);
+    font-weight:500;text-align:center}
+  .ref{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:22px 26px;margin:14px 0;backdrop-filter:blur(8px)}
+  .ref h4{margin:0 0 10px;font-family:'Noto Serif TC',serif;color:var(--gold-deep);font-size:1.12rem}
+  .ref ul{margin:0;padding-left:20px}
+  .ref li{padding:4px 0;line-height:1.7}
+  .ref li b{color:var(--rose);font-weight:600}
+  .say{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .say span{background:var(--bg2);border:1px solid var(--hair);border-radius:999px;padding:5px 14px;font-size:.92rem;color:var(--ink)}
+</style>
+</head><body>
+
+<div class="top wrap">
+  <img src="logo.png" alt="欣妙在陪你">
+  <div class="badge">一對一陪跑 ・ 第 3 堂</div>
+  <h1>把重複的事，變成一句話</h1>
+  <p>個案輸出模板 ＋ 貼文生產流程 ——<br>做好一次，以後給它一句話，它就用<strong>妳的聲音</strong>寫出來 🌿</p>
+</div>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p>第 1 堂它開始<strong>懂妳</strong>，第 2 堂妳有了<strong>自己的網站</strong>。</p>
+    <p style="margin-top:10px">今天處理妳<strong>一直在重複做</strong>的兩件事：給個案的文件，和 IG 貼文。做成模板之後，妳只要給它幾句話，它就照妳的骨架、用妳的語氣寫好，妳再微調就好 🌱</p>
+  </div>
+
+  <div class="tip">
+    <b>🌿 開始前，先打開「我的背景.md」</b><br>
+    確認它還記得妳是誰，順手把妳的網站連結補進去。今天做的每一樣東西，都會先讀這份檔案。
+  </div>
+
+  <div class="warn">
+    <b>🛡 個案資料請去識別</b><br>
+    今天測試用的案例，請<b>不要放真名、電話、地址</b>或其他認得出是誰的細節。說「一位產後兩個月的媽媽」這種程度就夠了。
+  </div>
+
+  <h2>// 今天我們會做的</h2>
+  <div class="today">
+    <ul>
+      <li>選一種 <b>個案輸出</b>，做成可重複使用的模板</li>
+      <li>建一份 <b>「我的貼文風格.md」</b>，把妳的聲音固定下來</li>
+      <li>做出 <b>貼文生產流程</b>，一句話產出一篇像妳的 IG 文</li>
+      <li>各<b>測試一次</b>，一起校準到像妳為止</li>
+    </ul>
+    <p class="fin">帶走：兩個模板、兩份聲音檔，都存成檔案，回家打開就能用。</p>
+  </div>
+
+  <h2>// 先選：妳最想先做哪一份？（打勾）</h2>
+  <p class="muted" style="margin:-4px 0 12px">想一下，哪一份東西是<b>妳每次都要重寫、每次都花很多時間</b>的？選一個當今天的模板，其他留到下次 🌿</p>
+  <div class="ck-box">
+    <label class="ck"><input type="checkbox" data-k="l3a1"><span class="box"></span><span class="t"><b>療程或陪伴後的回饋訊息</b>結束後寫給個案<small>說我看見了什麼、給她的提醒</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l3a2"><span class="box"></span><span class="t"><b>新個案的歡迎信、課前說明</b>預約後的第一封信<small>說明流程與準備</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l3a3"><span class="box"></span><span class="t"><b>客製的內在工作練習、指引</b>依個案狀況不同<small>每次都要重新寫</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l3a4"><span class="box"></span><span class="t"><b>表單填完後的初步回應</b>接上第 2 堂做的 Google 表單<small>收到表單後第一時間的回覆</small></span></label>
+    <p class="ck-done" hidden>🎉 選好了 —— 今天就用它來做第一個模板！</p>
+  </div>
+
+  <h2>// 第一部分：個案輸出模板</h2>
+
+  <div class="step">
+    <div class="h"><div class="n">1</div><h3>先一起想骨架，先別寫成品</h3></div>
+    <p>讓它讀妳的背景，<b>陪妳想</b>「一份好的個案回饋，應該有哪幾塊」。把題目換成妳剛剛選的那一份。貼這段：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>我想做一個「給個案的回饋訊息」模板。
+先讀「我的背景.md」，用我的語氣。
+先別寫成品，先陪我想：一份好的個案回饋，應該有哪幾塊？
+（例如：開場、我看見了什麼、給她的提醒、下一步、溫暖收尾）
+我們一起定好骨架，再存成一份「個案回饋_模板.md」。</div>
+    <div class="say">
+      <span>開場：先接住她</span>
+      <span>我看見了什麼</span>
+      <span>給她的提醒</span>
+      <span>下一步</span>
+      <span>溫暖收尾</span>
+    </div>
+    <div class="tip">如果它直接寫了一份成品，跟它說「<b>先別寫，我們先定骨架</b>」就好。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">2</div><h3>存成可以重複用的模板</h3></div>
+    <p>骨架定好，就讓它存成<b>檔案</b>。之後只要給一句話就能生。</p>
+    <div class="prompt"><span class="tag">接著貼</span>很好，就用這個骨架。幫我存成「個案回饋_模板.md」。
+以後我只要給你「這位個案的狀況（幾句話）」，
+你就照這個骨架、用我的語氣，產出一整份回饋，
+結尾問我要不要調整。</div>
+    <div class="why">💛 模板要存成<b>檔案</b>，不要只留在聊天紀錄裡 —— 回家打開資料夾，它還在。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">3</div><h3>用一個匿名案例測一次</h3></div>
+    <p>口述幾句，把真名和可辨識的細節拿掉：</p>
+    <div class="prompt"><span class="tag">接著貼（把底線換成妳的案例）</span>測一次：有位個案，這次陪伴她處理＿＿＿＿＿＿＿＿＿（幾句話，已去識別）。
+幫我依模板產出完整回饋。</div>
+    <div class="tip">一起看它寫的，指出<b>哪裡不像妳</b>，用說的改，它會記住。<br>它寫得不像妳，不是失敗，是在<b>校準</b>。妳每改一次，它就更像妳一點。</div>
+  </div>
+
+  <h2>// 第二部分：貼文生產流程</h2>
+
+  <div class="step">
+    <div class="h"><div class="n">4</div><h3>先把妳的聲音固定下來</h3></div>
+    <p>讓它問妳幾個問題，整理成一份風格檔。以後寫貼文，都先讀它：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>幫我建一份「我的貼文風格.md」：
+先讀「我的背景.md」，再問我幾題：
+我的 IG 想給誰看、我習慣的語氣、
+我的結尾喜歡用什麼邀請（私訊／留言）、
+我不想要的感覺、我常用的主題。
+一次問一題。
+整理成一份風格檔，以後寫貼文都先讀它。</div>
+    <div class="why">💛 想到什麼說什麼，不用完美。不知道怎麼形容語氣，看最下面的「形容語氣的詞」。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">5</div><h3>建貼文模板，一句話產一篇</h3></div>
+    <div class="prompt"><span class="tag">接著貼</span>以後我給你一個「感觸或客戶觀察」，
+你就照「我的貼文風格.md」，幫我寫一篇 IG 貼文：
+300 到 600 字、我的語氣、結尾一個溫柔的邀請、
+附 5 個以內的 hashtag、再給我一句視覺建議。
+先存成做法，然後我們測一篇。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">6</div><h3>用今天的真實感觸測一篇</h3></div>
+    <p>說一個最近的感觸，或一個去識別的個案觀察，一兩句就夠：</p>
+    <div class="prompt"><span class="tag">接著貼（把底線換成妳的感觸）</span>測一篇：今天我想分享＿＿＿＿＿＿＿＿＿＿＿＿＿。</div>
+    <div class="say">
+      <span>語氣再安靜一點，不要推銷</span>
+      <span>縮到 300 字</span>
+      <span>開頭加一個生活裡的畫面</span>
+      <span>這個詞我不會說，我會說＿＿</span>
+      <span>把這個改法記到風格檔裡</span>
+    </div>
+    <div class="why">✨ 這就是妳以後穩定發文的流程：<b>一個感觸，一句話，一篇貼文。</b></div>
+  </div>
+
+  <h2>// 補充資料（隨時回來查）</h2>
+
+  <div class="ref">
+    <h4>📋 個案回饋的骨架（可以直接改）</h4>
+    <ul>
+      <li><b>開場</b>：先接住她，一兩句就好</li>
+      <li><b>我看見了什麼</b>：這次陪伴裡，我觀察到的</li>
+      <li><b>給她的提醒</b>：回家之後可以做的一兩件小事</li>
+      <li><b>下一步</b>：什麼時候再聯絡、需要準備什麼</li>
+      <li><b>溫暖收尾</b>：用妳平常會說的結尾</li>
+    </ul>
+  </div>
+
+  <div class="ref">
+    <h4>🎨 形容語氣的詞（照抄給它也行）</h4>
+    <div class="say">
+      <span>溫暖</span><span>柔和</span><span>有骨</span><span>不官方</span><span>像朋友在說話</span>
+      <span>安靜</span><span>有畫面</span><span>不說教</span><span>不推銷</span><span>手寫感</span>
+    </div>
+  </div>
+
+  <div class="ref">
+    <h4>🗣 「跟它這樣說就會改」常用句</h4>
+    <ul>
+      <li>這段<b>太長</b>，縮短、再溫暖一點</li>
+      <li>這句<b>不像我</b>，我會說 ___</li>
+      <li>結尾改成<b>邀請她私訊我</b>，不要太用力</li>
+      <li>幫我加一個<b>生活裡的畫面</b>當開頭</li>
+      <li>把這個改法<b>記到風格檔裡</b>，以後都照這樣</li>
+    </ul>
+  </div>
+
+  <div class="stuck">
+    <h3>🆘 卡住了？</h3>
+    <ul>
+      <li><b>它寫得不像我</b> → 正常。請具體說「哪個字、哪種口氣不對」，它會記住</li>
+      <li><b>想一次做很多種模板</b> → 先聚焦一種，其他存成「下次做」清單</li>
+      <li><b>我的個案很特別，範例不適用</b> → 把妳平常寫的那份貼給它，請它照妳現有的做成模板</li>
+      <li><b>糾結要不要完美</b> → 先用出去，再調。模板是活的</li>
+      <li><b>它說找不到我的背景.md</b> → 確認檔案真的在資料夾裡，再把檔名唸給它聽</li>
+    </ul>
+  </div>
+
+  <div class="hw">
+    <h3>📝 這週的小任務</h3>
+    <ul>
+      <li>用貼文流程，<b>真的發 1 篇</b>貼文</li>
+      <li>把個案回饋模板，<b>真的用一次</b></li>
+      <li>哪裡不順，記下來，或直接餵回給它請它改 🌷</li>
+    </ul>
+  </div>
+
+  <div class="today" style="margin-top:28px">
+    <p><b>下一堂 ・ 建資料庫、接金流</b></p>
+    <p style="margin-top:10px" class="muted">把個案和客戶資料庫建起來，接上收款與預約，讓妳的服務<b>正式營運上線</b>。<br>模板是妳的手；下一堂，我們給妳一個記得住所有人的腦，還有收得到錢的門 🌷</p>
+  </div>
+
+  <div class="help">
+    <h3>我都在，別一個人卡著 💛</h3>
+    <p>任何一步卡住，截圖傳我，我陪妳弄。</p>
+    <p style="margin-top:12px">加我官方 LINE：<a href="https://line.me/R/ti/p/@859uhxmv">@birthwithmilliya</a></p>
+  </div>
+
+</div>
+
+<footer>
+  <img src="logo.png" alt="欣妙在陪你">
+  一對一 AI 陪跑 ・ 第 3 堂　|　陪妳把妳的真與愛傳遞出去 💛
+</footer>
+<script>
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll('.ck input'));
+    var done=document.querySelector('.ck-done');
+    function sync(){
+      var any=boxes.some(function(b){return b.checked});
+      if(done) done.hidden=!any;
+    }
+    boxes.forEach(function(b){
+      try{ if(localStorage.getItem('ckl3_'+b.dataset.k)==='1') b.checked=true; }catch(e){}
+      b.addEventListener('change',function(){
+        try{ localStorage.setItem('ckl3_'+b.dataset.k, b.checked?'1':'0'); }catch(e){}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>
+</body></html>
