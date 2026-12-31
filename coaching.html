@@ -111,6 +111,18 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes mark{from{background-size:0 38%}to{background-size:100% 38%}}
+.own{background:#fff}.own .own2{font-size:clamp(21px,2.6vw,26px);margin:58px 0 20px}.own .note{color:var(--soft);max-width:44em;margin:34px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tabs button{font-family:inherit;font-size:17px;font-weight:500;line-height:1.3;color:var(--ink);background:var(--fog);border:1px solid var(--line);border-radius:99px;padding:12px 22px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:var(--copper)}.tabs button[aria-selected=true]{background:var(--copper);border-color:var(--copper);color:#fff}
+.tabs button:focus-visible{outline:3px solid #dba488;outline-offset:2px}
+.pan{background:#e6efee;border-radius:16px;padding:30px 32px;margin-bottom:14px}#bp0,#bp1,#bp2,#bp3,#bp4{background:#fbf3ed}
+.pan h4{font:600 clamp(19px,2.3vw,23px)/1.5 "Noto Serif TC",serif;margin:0 0 6px}.pan p{margin:0;color:var(--soft)}
+.pan ol,.pan ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px 22px;grid-template-columns:repeat(4,minmax(0,1fr))}.pan ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pan li{border-top:2px solid var(--copper);padding-top:12px;line-height:1.7}.pan ol{counter-reset:c}.pan ol li::before{counter-increment:c;content:"第 " counter(c) " 堂";display:block;color:var(--copper);font-size:15px;font-weight:500}
+.pick.on .pan{display:none;margin:0}.pick.on .pan.sel{display:block}
+@media(prefers-reduced-motion:no-preference){.pick.go .sel h4,.pick.go .sel p,.pick.go .sel li{animation:pop .45s ease-out both}.pick.go .sel li:nth-child(1){animation-delay:.08s}.pick.go .sel li:nth-child(2){animation-delay:.16s}.pick.go .sel li:nth-child(3){animation-delay:.24s}.pick.go .sel li:nth-child(4){animation-delay:.32s}}
+@media(max-width:760px){.tabs{gap:8px}.tabs button{padding:10px 16px;font-size:16px}.pan{padding:24px 20px}.pan ol,.pan ul{grid-template-columns:minmax(0,1fr)}}
 .why{background:#fff}.why .in{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:20px 60px;align-items:start}
 .why h2{margin:0}.why .letter{grid-column:2;grid-row:1/span 2}.why .letter p{margin:0 0 18px;line-height:1.95}.why .big{font:600 clamp(22px,2.6vw,28px)/1.5 "Noto Serif TC",serif;color:var(--copper)}.why .sign{font-family:"Noto Serif TC",serif;font-size:20px;margin:26px 0 0!important}
 .facts{list-style:none;padding:0;margin:14px 0 0;color:var(--soft)}.facts li{padding:12px 0;border-top:1px solid var(--line)}
@@ -243,6 +255,25 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
   </ol>
 </div></section>
 
+<section class="own" id="own"><div class="in">
+  <h2>四堂課，<span class="nb">也可以為妳重新排</span></h2>
+  <p class="lead">不用每個人都從同一個地方開始。點點看，哪一個比較像現在的妳？三種走法都是四堂，價格一樣。</p>
+  <div class="pick" data-pick><div class="tabs" role="tablist" aria-label="妳現在的起點"><button type="button" role="tab" id="at0" aria-controls="ap0" aria-selected="true">從零開始</button><button type="button" role="tab" id="at1" aria-controls="ap1" aria-selected="false">已經會一點</button><button type="button" role="tab" id="at2" aria-controls="ap2" aria-selected="false">想做大一點</button></div>
+    <div class="pan" role="tabpanel" id="ap0" aria-labelledby="at0"><h4>「我連安裝都會緊張」</h4><p>從打地基開始，就是上面那四堂的走法。</p><ol><li>認識它，也讓它認識妳</li><li>做出妳的第一個網頁</li><li>寫出像妳的文字</li><li>資料庫、預約、收款</li></ol></div>
+    <div class="pan" role="tabpanel" id="ap1" aria-labelledby="at1"><h4>「我會用 AI 聊天，但每次都要重講一遍」</h4><p>把零散的用法，整理成妳自己的一套系統。</p><ol><li>盤點妳手上的資料，設計資料庫</li><li>做出妳專屬的模板</li><li>把一條流程接成自動的</li><li>上線，學會自己維護</li></ol></div>
+    <div class="pan" role="tabpanel" id="ap2" aria-labelledby="at2"><h4>「我有底子，想做一個真的能用的系統或 App」</h4><p>四堂專心做一件事，從想法做到上線。</p><ol><li>選定一個最想做的題目</li><li>長出系統，或能裝進手機的 App</li><li>手機遙控，加上自動排程</li><li>上線，把維護方法交給妳</li></ol></div>
+  </div>
+  <h3 class="own2">再挑一個妳想做的方向</h3>
+  <div class="pick" data-pick><div class="tabs" role="tablist" aria-label="想做的方向"><button type="button" role="tab" id="bt0" aria-controls="bp0" aria-selected="true">資料庫</button><button type="button" role="tab" id="bt1" aria-controls="bp1" aria-selected="false">手機 App</button><button type="button" role="tab" id="bt2" aria-controls="bp2" aria-selected="false">線上課與會員</button><button type="button" role="tab" id="bt3" aria-controls="bp3" aria-selected="false">自動化</button><button type="button" role="tab" id="bt4" aria-controls="bp4" aria-selected="false">AI 小幫手</button></div>
+    <div class="pan" role="tabpanel" id="bp0" aria-labelledby="bt0"><h4>妳的第二大腦</h4><ul><li>個案紀錄：問一句「上次這位媽媽的狀況」，馬上找得到</li><li>內容素材：寫貼文時，從妳說過的話裡找</li><li>客人名單：誰上過什麼、什麼時候該回訪</li></ul></div>
+    <div class="pan" role="tabpanel" id="bp1" aria-labelledby="bt1"><h4>裝進手機，每天打開</h4><ul><li>抽卡或每日訊息，會記住抽過哪一張</li><li>月經加月相的週期生活紀錄</li><li>孕產小工具：宮縮計時、哺乳紀錄</li></ul></div>
+    <div class="pan" role="tabpanel" id="bp2" aria-labelledby="bt2"><h4>把妳會的教出去</h4><ul><li>自己的線上課平台：影片、講義、作業</li><li>會員才看得到的內容</li><li>一份測驗，帶人認識妳、試用，再報名課程</li></ul></div>
+    <div class="pan" role="tabpanel" id="bp3" aria-labelledby="bt3"><h4>少做重複的事</h4><ul><li>接案：預約、建檔、紀錄、回訪提醒</li><li>內容：錄一段語音，變成逐字稿和幾版貼文</li><li>辦活動：報名、名單、課後信、回放</li></ul></div>
+    <div class="pan" role="tabpanel" id="bp4" aria-labelledby="bt4"><h4>交代一句，它去做</h4><ul><li>研究員：自己查資料，附上出處</li><li>每天早上備好當天要用的東西</li><li>一句話，把錄音變成逐字稿、重點和貼文</li></ul></div>
+  </div>
+  <p class="note">這些都是舉例。真正做什麼，免費聊的那 30 分鐘我們一起決定。如果妳想做的比四堂課還大，也先跟我說，我們再一起想怎麼分段做。</p>
+</div></section>
+
 <section class="jan" id="jan"><div class="in">
   <h2>兩人小班<br><span class="nb">前兩堂一起，</span><span class="nb">後兩堂一對一</span></h2>
   <p class="lead">每班最多 2 人。前兩堂一起上，把基礎打好，也看得見彼此在做什麼。後兩堂換成妳和我一對一，專心把妳自己的作品做完。全程線上，每堂 90–120 分鐘。</p>
@@ -346,6 +377,20 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
   addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(run)}},{passive:true});
   addEventListener('resize',run);run();
   if(matchMedia('(hover:hover)').matches)li.forEach(function(l,n){l.addEventListener('pointerenter',function(){go(n)})});
+})();
+</script>
+<script>
+(function(){
+  // 起點與方向：點哪一個，就看哪一個（方向鍵也可以切換）
+  [].forEach.call(document.querySelectorAll('[data-pick]'),function(k){
+    var b=[].slice.call(k.querySelectorAll('[role=tab]')),p=[].slice.call(k.querySelectorAll('.pan'));
+    function sel(i){b.forEach(function(x,n){x.setAttribute('aria-selected',n===i);x.tabIndex=n===i?0:-1});p.forEach(function(x,n){x.classList.toggle('sel',n===i)})}
+    b.forEach(function(x,i){
+      x.addEventListener('click',function(){k.classList.add('go');sel(i)});
+      x.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=(i+d+b.length)%b.length;k.classList.add('go');sel(n);b[n].focus();e.preventDefault()}});
+    });
+    k.classList.add('on');sel(0);
+  });
 })();
 </script>
 </body></html>
