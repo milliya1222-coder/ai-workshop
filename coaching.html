@@ -42,7 +42,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 .hero .ph{background:url(coaching-hero-rainbow.jpg) 50% 14%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .ph{order:-1;height:56vh;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}.hero .t{padding:10px 20px 52px}}
 
-.voices{background:#fff}
+.voices{background:#fffcf8}
 .say{font-size:clamp(22px,3vw,31px);font-weight:500;line-height:1.75;max-width:25em}
 .who{color:var(--soft);font-size:15px;margin-top:14px}
 .ba{margin-top:54px;border-radius:14px;overflow:hidden}
@@ -131,7 +131,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 .float.up{opacity:1;visibility:visible;transform:none}.float:focus-visible{outline:3px solid #dba488;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.vs.play li{animation:pop .5s ease-out both}.vs.play li:nth-child(2){animation-delay:.5s}.vs.play li:nth-child(3){animation-delay:1s}.vs.play li:nth-child(4){animation-delay:1.5s}}
 @media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}.vs>div{padding:22px 20px}.chat{padding:22px 20px;margin-top:40px}.float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:12px 18px;font-size:16px}}
-.own{background:#fff}.own .own2{font-size:clamp(21px,2.6vw,26px);margin:58px 0 20px}.own .note{color:var(--soft);max-width:44em;margin:34px 0 0}
+.own{background:#fffcf8}.own .own2{font-size:clamp(21px,2.6vw,26px);margin:58px 0 20px}.own .note{color:var(--soft);max-width:44em;margin:34px 0 0}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .tabs button{font-family:inherit;font-size:17px;font-weight:500;line-height:1.3;color:var(--ink);background:var(--fog);border:1px solid var(--line);border-radius:99px;padding:12px 22px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .tabs button:hover{border-color:var(--copper)}.tabs button[aria-selected=true]{background:var(--copper);border-color:var(--copper);color:#fff}
@@ -143,7 +143,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 .pick.on .pan{display:none;margin:0}.pick.on .pan.sel{display:block}
 @media(prefers-reduced-motion:no-preference){.pick.go .sel h4,.pick.go .sel p,.pick.go .sel li{animation:pop .45s ease-out both}.pick.go .sel li:nth-child(1){animation-delay:.08s}.pick.go .sel li:nth-child(2){animation-delay:.16s}.pick.go .sel li:nth-child(3){animation-delay:.24s}.pick.go .sel li:nth-child(4){animation-delay:.32s}}
 @media(max-width:760px){.tabs{gap:8px}.tabs button{padding:10px 16px;font-size:16px}.pan{padding:24px 20px}.pan ol,.pan ul{grid-template-columns:minmax(0,1fr)}}
-.why{background:#fff}.why .in{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:20px 60px;align-items:start}
+.why{background:#fffcf8}.why .in{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:20px 60px;align-items:start}
 .why h2{margin:0}.why .letter{grid-column:2;grid-row:1/span 2}.why .letter p{margin:0 0 18px;line-height:1.95}.why .big{font:600 clamp(22px,2.6vw,28px)/1.5 "Noto Serif TC",serif;color:var(--copper)}.why .sign{font-family:"Noto Serif TC",serif;font-size:20px;margin:26px 0 0!important}
 .facts{list-style:none;padding:0;margin:14px 0 0;color:var(--soft)}.facts li{padding:12px 0;border-top:1px solid var(--line)}
 @media(max-width:760px){.why .in{grid-template-columns:minmax(0,1fr)}.why .letter{grid-column:1;grid-row:auto}}
@@ -164,12 +164,19 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 @media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}.pair>div{padding:26px}}
 .fine{font-size:15px;color:var(--soft);margin-top:22px}
 
-.qa{background:#fff}
+.qa{background:#fffcf8}
 details{border-bottom:1px solid var(--line);max-width:820px}
 summary{cursor:pointer;padding:18px 0;font-weight:500;font-size:18px}
 details p{padding:0 0 22px;color:var(--soft)}
 .mine{font-size:clamp(23px,3vw,29px);margin:64px 0 8px}.mine+.lead{margin-bottom:26px}
+/* 底色紋路：很淡的植物線條＋紙張顆粒 */
+section{position:relative}section>.in{position:relative}
+section::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(bg-leaf.svg) 0 0/420px}
+.heart::before,.jan::before{background-image:url(bg-leaf-dark.svg)}
+@media(max-width:760px){section::before{background-size:320px}}
 .works{background:var(--fog)}
+.works .first{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}.works .first .win{flex:1;display:flex;flex-direction:column}.works .first .view{flex:1;aspect-ratio:auto;min-height:0}.works .first b{font-size:22px}
+@media(max-width:900px){.works .first{grid-row:auto}.works .first .view{flex:none;aspect-ratio:16/11}}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
 .grid a{text-decoration:none;color:var(--ink);display:block}.grid img{border-radius:10px;border:1px solid var(--line);transition:transform .2s}.grid a:hover img{transform:translateY(-4px)}
 .grid b{display:block;margin-top:12px;font:600 18px "Noto Serif TC",serif;color:var(--copper)}.grid span{display:block;font-size:15px;line-height:1.6;color:var(--soft);margin-top:2px}
@@ -353,8 +360,9 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
 
 <section class="works" id="works"><div class="in">
   <h2><span class="nb">她們做出來的，</span><span class="nb">都已經在網路上了</span></h2>
-  <p class="lead">團體班結業學員的作品。滑到哪一張，就先讓妳看一眼，點進去能逛、能玩、能抽卡。</p>
+  <p class="lead">一對一學員朵朵，和團體班結業學員的作品。滑到哪一張，就先讓妳看一眼，點進去能逛、能玩、能抽卡。</p>
   <div class="grid">
+    <a class="first" href="https://dordorland.github.io/" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/duoduo-long.jpg" alt="朵朵的作品：DorDorLand 朵嶼，柔育花園個人品牌網站" width="960" height="1755" loading="lazy"></span><em>進去逛逛</em></span><b>朵朵</b><span>DorDorLand 朵嶼｜柔育花園：課程、蘊心燭和抽種子小互動的品牌網站</span></a>
     <a href="https://lighthand-lomilomi.github.io/lomilomi-lighthand/" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/elf-long.jpg" alt="精靈的作品：光之手 Lomi Lomi 預約網站" width="640" height="1115" loading="lazy"></span><em>進去逛逛</em></span><b>精靈</b><span>光之手 Lomi Lomi 預約網站</span></a>
     <a href="https://personality-test-tfl.netlify.app/" target="_blank" rel="noopener"><span class="win"><span class="view"><img src="works/yuwen1.jpg" alt="郁文的作品：「妳最需要什麼樣的女性支持？」心理測驗" width="720" height="450" loading="lazy"></span><em>進去逛逛</em></span><b>郁文</b><span>「妳最需要什麼樣的女性支持？」心理測驗</span></a>
     <a href="https://gong-bath.kumudsfreqs.live" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/chenti3-long.jpg" alt="Chenti的作品：海潮銅鑼，銅鑼浴活動網站" width="640" height="845" loading="lazy"></span><em>進去逛逛</em></span><b>Chenti</b><span>海潮銅鑼，銅鑼浴活動網站</span></a>
