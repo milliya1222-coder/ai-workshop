@@ -1,0 +1,251 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一對一・第 4 堂｜給妳一個記得住所有人的腦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson-v2.css">
+<style>
+  .ck-box{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:20px 26px;backdrop-filter:blur(8px)}
+  .ck{display:flex;align-items:flex-start;gap:14px;padding:12px 0;cursor:pointer;border-bottom:1px solid var(--hair)}
+  .ck:last-of-type{border-bottom:none}
+  .ck input{display:none}
+  .ck .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--panel-line);
+    display:flex;align-items:center;justify-content:center;transition:.2s;margin-top:2px;background:var(--bg2)}
+  .ck input:checked+.box{background:var(--rose);border-color:var(--rose)}
+  .ck .box::after{content:"✓";color:#FFF8EE;font-size:15px;font-weight:700;opacity:0;transition:.2s}
+  .ck input:checked+.box::after{opacity:1}
+  .ck .t{font-size:1.02rem;line-height:1.7}
+  .ck .t b{color:var(--rose);font-weight:600;margin-right:2px}
+  .ck .t small{display:block;color:var(--muted);font-size:.9rem;font-weight:300}
+  .ck input:checked~.t b{color:var(--muted)}
+  .ck-done{margin-top:14px;padding-top:14px;border-top:1px dashed var(--hair);color:var(--gold-deep);
+    font-weight:500;text-align:center}
+  .ref{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:22px 26px;margin:14px 0;backdrop-filter:blur(8px)}
+  .ref h4{margin:0 0 10px;font-family:'Noto Serif TC',serif;color:var(--gold-deep);font-size:1.12rem}
+  .ref ul{margin:0;padding-left:20px}
+  .ref li{padding:4px 0;line-height:1.7}
+  .ref li b{color:var(--rose);font-weight:600}
+  .say{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .say span{background:var(--bg2);border:1px solid var(--hair);border-radius:999px;padding:5px 14px;font-size:.92rem;color:var(--ink)}
+</style>
+</head><body>
+
+<div class="top wrap">
+  <img src="logo.png" alt="欣妙在陪你">
+  <div class="badge">一對一陪跑 ・ 第 4 堂（最後一堂）</div>
+  <h1>給妳一個記得住所有人的腦</h1>
+  <p>客戶／個案資料庫 ＋ 預約與收款 ＋ 手機遙控 ——<br>讓服務從報名、預約、付款到紀錄，<strong>順順地走一遍</strong> 🌿</p>
+</div>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p>第 1 堂它<strong>懂妳</strong>，第 2 堂妳有<strong>網站</strong>，第 3 堂妳有了<strong>聲音和模板</strong>。</p>
+    <p style="margin-top:10px">今天把它們接起來：建一個記得住所有人的<strong>資料庫</strong>、設好<strong>預約和收款</strong>的路，最後學會用<strong>手機遙控</strong>家裡的電腦 🌱</p>
+  </div>
+
+  <div class="warn">
+    <b>🛡 今天的練習，一律用假資料</b><br>
+    測試請用<b>化名、假的聯絡方式</b>，不要放真實個案的資料。資料庫只放在<b>妳自己的 Google 帳號</b>，不放在公開網站或任何公開的地方。
+  </div>
+
+  <h2>// 今天我們會做的</h2>
+  <div class="today">
+    <ul>
+      <li>盤點現在怎麼記人、怎麼收錢</li>
+      <li>建一張 <b>客戶／個案資料庫</b>（Google 試算表），接上第 2 堂的表單</li>
+      <li>設好 <b>預約</b> 的路，寫好 <b>付款說明</b></li>
+      <li>用 <b>手機遙控</b> 電腦，請它讀資料庫、回答問題</li>
+      <li>（加碼）認識 <b>Codex</b></li>
+    </ul>
+    <p class="fin">帶走：一張能用的資料庫、一條預約收款的路、一支手機遙控器。</p>
+  </div>
+
+  <h2>// 先想一想（打勾）</h2>
+  <p class="muted" style="margin:-4px 0 12px">不用準備好，想到哪算哪。</p>
+  <div class="ck-box">
+    <label class="ck"><input type="checkbox" data-k="l4a1"><span class="box"></span><span class="t"><b>個案資料現在散在哪？</b>LINE、Excel、腦袋…<small>想到幾個地方就好</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l4a2"><span class="box"></span><span class="t"><b>現在怎麼約時間、怎麼收款？</b>哪一步最麻煩<small>就是今天要先解決的那一步</small></span></label>
+    <label class="ck"><input type="checkbox" data-k="l4a3"><span class="box"></span><span class="t"><b>手機裝好 Claude App 了</b>跟電腦同一個帳號登入<small>手機遙控會用到</small></span></label>
+    <p class="ck-done" hidden>🎉 準備好了 —— 我們開始！</p>
+  </div>
+
+  <h2>// 第一部分：資料庫</h2>
+
+  <div class="step">
+    <div class="h"><div class="n">1</div><h3>先盤點，整理成「營運流程」</h3></div>
+    <p>用說的講給它聽：資料在哪、怎麼約、怎麼收、最希望自動發生的是哪一件。貼這段：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>請你當我的訪談者，一次問我一題：
+1. 我現在的個案／客戶資料散在哪些地方？
+2. 我現在怎麼約時間？怎麼收款？哪一步最麻煩？
+3. 我最希望「自動」發生的一件事是什麼？
+問完，整理成一份「我的營運流程.md」存進這個資料夾。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">2</div><h3>設計欄位：越少越好</h3></div>
+    <p>先別動手，讓它陪妳想「每一筆至少要記什麼」：</p>
+    <div class="prompt"><span class="tag">接著貼</span>我想建一個客戶／個案資料庫（放在我的 Google 試算表）。
+先讀「我的背景.md」和「我的營運流程.md」。
+先別動手，先陪我想：每一筆至少要記哪些欄位？
+（例如：稱呼、聯絡方式、來源、需求、預約時間、方案、付款狀態、備註）
+原則：只放服務需要的，越少越好。
+定好後，幫我在 Google 試算表建好表頭。</div>
+    <div class="why">💛 健康或情緒的細節，不放進這張總表。這張表只管「誰、什麼時候、付了沒」。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">3</div><h3>接上第 2 堂的表單</h3></div>
+    <div class="prompt"><span class="tag">接著貼</span>我之前做過一份 Google 表單（申請與需求盤點）。
+幫我確認它的回覆有沒有連到試算表；如果沒有，
+幫我一步一步接上，讓每筆新回覆進到資料庫的對應欄位。</div>
+    <div class="tip">表單上記得放一句說明：<b>資料用途，以及只有妳看得到</b>。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">4</div><h3>用假資料測一次</h3></div>
+    <p>自己填一份表單（用化名），看有沒有進表，再讓它讀表回報：</p>
+    <div class="prompt"><span class="tag">接著貼</span>幫我讀這張資料庫，告訴我：
+目前有幾位？誰還沒約時間？誰還沒付款？</div>
+    <div class="tip">表單串不起來也沒關係：先手動貼 3 筆假資料進去，把「讓它讀表」跑通，串接回家再補。</div>
+  </div>
+
+  <h2>// 第二部分：預約與收款</h2>
+
+  <div class="step">
+    <div class="h"><div class="n">5</div><h3>預約：先用最簡單的方式</h3></div>
+    <div class="prompt"><span class="tag">複製貼進去</span>幫我設計「預約流程」：客人從我的網站或 LINE 進來，怎麼約時間？
+先用最簡單、我現在就能用的工具，一步一步帶我設定。
+需要我自己登入或點選的地方就停下來，用白話告訴我。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">6</div><h3>收款：先把說明寫清楚</h3></div>
+    <p>商家金流通常要<b>先申請、有審核期</b>，一堂課不一定做得完。今天先做兩件事：想好要用哪一種收款方式、把<b>付款說明</b>寫成妳的語氣：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>幫我寫一段給客人的「付款說明」：用我的語氣，溫暖、清楚，
+包含金額、付款方式、付款期限、確認後會怎麼通知。
+先不要放真實帳號，用 ＿＿＿ 代替。</div>
+    <div class="warn"><b>🔐 帳號、金流金鑰、密碼，不要貼進對話</b>，也不要放進公開檔案。需要設定時，只在妳自己的電腦上處理。</div>
+    <div class="why">💛 各家金流的申請條件與費用不同，請以官方網站最新說明為準。審核期間，可以先用轉帳說明跑通流程，核准後再換。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">7</div><h3>把付款狀態放進資料庫</h3></div>
+    <div class="prompt"><span class="tag">接著貼</span>在資料庫加一個「付款狀態」欄位（已付／未付／部分付款）。
+以後我問「這週誰還沒付款」，你就讀表回答我。</div>
+  </div>
+
+  <h2>// 第三部分：手機遙控</h2>
+
+  <div class="intro">
+    <p><b>先記一個畫面：</b>電腦是妳的<strong>工作室</strong>，Claude 是裡面的<strong>助理</strong>。手機遙控，就是妳出門了，還能打電話回工作室，請助理繼續做事。真正動手的，永遠是家裡那台電腦。</p>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">8</div><h3>方式一：Cowork，手機打字派任務</h3></div>
+    <p>手機 Claude App 打開側邊欄的 <b>Cowork</b>，像傳訊息一樣交代：</p>
+    <div class="prompt"><span class="tag">在手機上貼</span>幫我讀資料庫，告訴我這週誰還沒付款。</div>
+    <div class="tip">電腦要醒著、Claude 桌面版要開著。需要 Pro 或 Max 方案，並且手機與電腦用同一個帳號。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">9</div><h3>方式二：Remote Control，手機掃 QR 接手</h3></div>
+    <p>① 在電腦的 Claude 打：<b>/remote-control</b>，會出現一串網址。<br>② 請它做成 QR code：</p>
+    <div class="prompt"><span class="tag">貼進去</span>把這個網址做成一個 QR code，方便我用手機掃。</div>
+    <p>③ 用手機相機掃，點開連結，手機就和電腦在同一個對話裡了。想確認有沒有接上，叫它顯示電腦的名字，出現的是妳家電腦就對了。</p>
+    <div class="why">📱 手機、iPad、平板都可以當遙控器。想看一步一步的圖解 →
+    <a href="remote-guide.html">圖文教學</a></div>
+  </div>
+
+  <h2>// 加碼：認識 Codex</h2>
+  <div class="ref">
+    <h4>🧰 Claude 和 Codex，是兩個類似的工具</h4>
+    <ul>
+      <li>兩個都是<b>「代理式」</b>工具：能在妳指定的資料夾裡讀檔、寫檔、做事。</li>
+      <li>它們可以<b>在同一個資料夾工作</b>。給 Claude 的說明放在 CLAUDE.md，給 Codex 的放在 AGENTS.md。</li>
+      <li>今天只要知道有這個選擇，<b>不需要決定要不要用</b>。帳號、方案和費用是另外計算的。</li>
+      <li>想多看一點比較 → <a href="ai-tools-guide.html">AI 工具指南</a></li>
+    </ul>
+  </div>
+
+  <h2>// 補充資料（隨時回來查）</h2>
+
+  <div class="ref">
+    <h4>📋 資料庫欄位建議（可以直接改）</h4>
+    <ul>
+      <li><b>稱呼</b>、<b>聯絡方式</b>（LINE 或 Email）</li>
+      <li><b>來源</b>：怎麼找到妳的</li>
+      <li><b>需求</b>：一兩句話就好</li>
+      <li><b>預約時間</b>、<b>方案</b></li>
+      <li><b>付款狀態</b>：已付／未付／部分付款</li>
+      <li><b>備註</b>：簡短，不放敏感細節</li>
+    </ul>
+  </div>
+
+  <div class="ref">
+    <h4>🗣 「跟它這樣說就會改」常用句</h4>
+    <div class="say">
+      <span>欄位太多了，幫我縮成 8 個以內</span>
+      <span>幫我加一個＿＿欄位</span>
+      <span>把這週要追蹤的人列給我</span>
+      <span>這段付款說明再溫柔一點</span>
+      <span>幫我整理成一張表看</span>
+    </div>
+  </div>
+
+  <div class="stuck">
+    <h3>🆘 卡住了？</h3>
+    <ul>
+      <li><b>表單的回覆沒進表</b> → 先手動貼幾筆假資料，把讀表跑通，串接回家補</li>
+      <li><b>手機接不上電腦</b> → 確認用同一個帳號、電腦醒著、兩邊 App 都更新到最新版</li>
+      <li><b>欄位越加越多</b> → 跟它說「縮到 8 個以內，只留服務需要的」</li>
+      <li><b>金流還沒有商家帳號</b> → 先用轉帳說明跑通流程，等申請核准再換</li>
+      <li><b>不確定能不能放真實資料</b> → 先不放，等流程確認好、妳覺得安心再說</li>
+    </ul>
+  </div>
+
+  <div class="hw">
+    <h3>📝 接下來的小任務</h3>
+    <ul>
+      <li>把<b>金流申請</b>的下一步做完（或決定先用轉帳）</li>
+      <li>用真實流程<b>走一遍客人視角</b>：網站 → 填表／預約 → 付款說明 → 進資料庫</li>
+      <li>每週花 5 分鐘，請它讀表，<b>看一次誰要追蹤</b> 🌷</li>
+    </ul>
+  </div>
+
+  <div class="today" style="margin-top:28px">
+    <p><b>四堂課，妳做到的</b></p>
+    <p style="margin-top:10px" class="muted">一個懂妳的 AI、一個自己的網站、兩個像妳的模板，現在加上資料庫和手機遙控。<br>這不只是學會了工具，是一個「<b>我做得出來</b>」的證明。接下來，是妳把它用起來 🌷</p>
+  </div>
+
+  <div class="help">
+    <h3>我都在，別一個人卡著 💛</h3>
+    <p>任何一步卡住，截圖傳我，我陪妳弄。</p>
+    <p style="margin-top:12px">加我官方 LINE：<a href="https://line.me/R/ti/p/@859uhxmv">@birthwithmilliya</a></p>
+  </div>
+
+</div>
+
+<footer>
+  <img src="logo.png" alt="欣妙在陪你">
+  一對一 AI 陪跑 ・ 第 4 堂　|　陪妳把妳的真與愛傳遞出去 💛
+</footer>
+<script>
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll('.ck input'));
+    var done=document.querySelector('.ck-done');
+    function sync(){
+      var any=boxes.some(function(b){return b.checked});
+      if(done) done.hidden=!any;
+    }
+    boxes.forEach(function(b){
+      try{ if(localStorage.getItem('ckl4_'+b.dataset.k)==='1') b.checked=true; }catch(e){}
+      b.addEventListener('change',function(){
+        try{ localStorage.setItem('ckl4_'+b.dataset.k, b.checked?'1':'0'); }catch(e){}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>
+</body></html>
