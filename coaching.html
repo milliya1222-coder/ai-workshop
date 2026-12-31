@@ -78,6 +78,43 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 .heart .wish p{color:#a9bebf}
 .heart .wish .ans{color:#f3cdb7;border-left:2px solid #dba488;padding-left:14px;margin-top:16px}
 @media(max-width:700px){.wish{grid-template-columns:minmax(0,1fr);gap:30px}}
+.steps{position:relative;border-top:0;padding-left:44px}
+.steps::before,.steps::after{content:"";position:absolute;left:9px;top:34px;bottom:34px;width:2px;background:var(--line)}
+.steps::after{background:var(--copper);transform-origin:top;transform:scaleY(var(--p,0))}
+.steps li{position:relative;grid-template-rows:auto 1fr;gap:10px 34px;padding:34px 0;align-items:start}
+.steps li>span{grid-column:1;grid-row:1;padding-top:3px}.steps li>h3{grid-column:2;grid-row:1;transition:color .3s}.steps .sc{grid-column:2;grid-row:2}.steps .tx{grid-column:3;grid-row:1/span 2}
+.steps li::before{content:"";position:absolute;z-index:1;left:-42px;top:40px;width:16px;height:16px;border-radius:50%;background:var(--fog);border:2px solid #b9cbca;box-sizing:border-box;transition:background .3s,border-color .3s,box-shadow .3s}
+.steps li.past::before{background:var(--copper);border-color:var(--copper)}
+.steps li.now::before{box-shadow:0 0 0 7px rgba(166,84,45,.16)}
+.steps li.now>h3{color:var(--copper)}
+.steps .take{display:inline;background:linear-gradient(#f6d9c8,#f6d9c8) 0 92%/100% 38% no-repeat}
+.steps .tx p:first-child{margin-bottom:10px}
+.sc{box-sizing:border-box;width:100%;max-width:290px;height:138px;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.4;overflow:hidden;color:var(--ink)}
+.sc i{font-style:normal;box-sizing:border-box}
+.s0{display:flex;flex-direction:column;gap:7px;justify-content:center}.bub{padding:6px 12px;border-radius:13px;background:#e6efee;align-self:flex-start}.bub.r{align-self:flex-end;background:var(--copper);color:#fff}
+.s1 b{display:block;font:600 16px "Noto Serif TC",serif;margin:4px 0 12px}.chip{display:inline-block;padding:5px 11px;margin:0 6px 8px 0;border-radius:99px;background:#fbeee6;color:#8a4524}
+.s2{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:6px 1fr 26px 22px;gap:7px}.bar0{grid-column:1/-1;width:40%;border-radius:4px;background:#c9d8d7}.hero0{grid-column:1/-1;border-radius:7px;background:linear-gradient(100deg,#dcebea,#f6d9c8);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:600}.box{border-radius:6px;background:#e6efee}.cta{grid-column:2;border-radius:99px;background:var(--copper);color:#fff;display:grid;place-items:center;font-size:12px}
+.s3{display:flex;flex-direction:column;justify-content:center;gap:6px;font:500 17px/1.5 "Noto Serif TC",serif}.ty{white-space:nowrap;align-self:flex-start}
+.s4{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;align-content:center;gap:14px 5px}.nd{padding:9px 11px;border-radius:10px;background:var(--deep);color:#fff}.ln{height:2px;background:var(--copper);transform-origin:left}.ok{grid-column:1/-1;justify-self:center;color:#8a4524;background:#fbeee6;padding:4px 13px;border-radius:99px}
+@media(max-width:760px){.steps{padding-left:36px}.steps li{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:28px 0}.steps li>*{grid-column:1!important;grid-row:auto!important}.steps li::before{left:-34px;top:34px}.sc{max-width:none;margin:4px 0}}
+@media(prefers-reduced-motion:no-preference){
+.now .bub,.now .chip,.now .box,.now .cta,.now .hero0,.now .bar0,.now .nd,.now .ok{animation:pop .5s cubic-bezier(.2,.9,.3,1.25) both}
+.now .ln{animation:grow .4s ease-out both}.now .ty{animation:type .9s steps(9) both}
+.now .take{animation:mark .9s ease-out .5s both}
+.now .bub:nth-child(2){animation-delay:.6s}.now .bub:nth-child(3){animation-delay:1.3s}
+.now .chip:nth-of-type(1){animation-delay:.2s}.now .chip:nth-of-type(2){animation-delay:.5s}.now .chip:nth-of-type(3){animation-delay:.8s}.now .chip:nth-of-type(4){animation-delay:1.1s}
+.now .hero0{animation-delay:.25s}.now .box:nth-child(3){animation-delay:.6s}.now .box:nth-child(4){animation-delay:.75s}.now .box:nth-child(5){animation-delay:.9s}.now .cta{animation-delay:1.3s}
+.now .t2{animation-delay:.95s}.now .t3{animation-delay:1.9s}
+.now .ln:nth-child(2){animation-delay:.35s}.now .nd:nth-child(3){animation-delay:.65s}.now .ln:nth-child(4){animation-delay:1s}.now .nd:nth-child(5){animation-delay:1.3s}.now .ok{animation-delay:1.8s}
+}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.92)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes mark{from{background-size:0 38%}to{background-size:100% 38%}}
+.why{background:#fff}.why .in{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:20px 60px;align-items:start}
+.why h2{margin:0}.why .letter{grid-column:2;grid-row:1/span 2}.why .letter p{margin:0 0 18px;line-height:1.95}.why .big{font:600 clamp(22px,2.6vw,28px)/1.5 "Noto Serif TC",serif;color:var(--copper)}.why .sign{font-family:"Noto Serif TC",serif;font-size:20px;margin:26px 0 0!important}
+.facts{list-style:none;padding:0;margin:14px 0 0;color:var(--soft)}.facts li{padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.why .in{grid-template-columns:minmax(0,1fr)}.why .letter{grid-column:1;grid-row:auto}}
 .jan{background:var(--deep);color:#eef5f4}
 .nb{display:inline-block}
 .jan .lead{color:#c3d6d5}
@@ -198,11 +235,11 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
   <h2>四堂課，一步接一步</h2>
   <p class="lead">四堂課都圍著妳最想完成的那一件事。下面是從零開始的走法，妳如果已經會一些，或想做別的，我們就照妳的需要重新排。</p>
   <ol class="steps">
-    <li><span>開始之前</span><h3>免費聊 30 分鐘</h3><div><p>跟我說說妳在做什麼，哪一件事一直放著沒動。我們一起挑出妳最想完成的那一件，也看看這堂課適不適合妳。聊完再決定就好。</p></div></li>
-    <li><span>第 1 堂</span><h3>讓它認識妳</h3><div><p>AI 寫出來的東西不像妳，常常是因為它還不認識妳。我們一起裝好工具，寫下妳的工作、妳的服務、妳說話的方式，再接上 Google 和 Canva。</p><p class="take">帶走：一份「我的背景」，以後不用每次從頭介紹自己。</p></div></li>
-    <li><span>第 2 堂</span><h3>做出妳的網頁</h3><div><p>把放在腦中很久的服務，變成一個打得開的網址。妳負責說想要什麼感覺，看著它一點一點長出來，不喜歡就再改。</p><p class="take">帶走：一頁自己的網站，可以直接傳給客人。</p></div></li>
-    <li><span>第 3 堂</span><h3>寫出像妳的文字</h3><div><p>把妳真正寫過的文字給它看，讓它學妳的語氣。給客人的回饋信、每週的貼文，都可以做成妳自己的模板。最後那一眼，還是由妳來看。</p><p class="take">帶走：一套說一句話就能開始的寫作模板。</p></div></li>
-    <li><span>第 4 堂</span><h3>資料庫、預約、收款</h3><div><p>客人的資料散在 LINE、表單和筆記本裡，要找一個人得翻半天。我們把名單、預約和收款接成一條路，再學會用手機遙控電腦裡的 Claude。</p><p class="take">帶走：一個記得住每位客人的資料庫，和一條從報名到付款的流程。</p></div></li>
+    <li><span>開始之前</span><h3>免費聊 30 分鐘</h3><div class="sc s0" aria-hidden="true"><i class="bub l">最近在忙什麼？</i><i class="bub r">有個網頁一直沒做…</i><i class="bub l">那就從它開始</i></div><div class="tx"><p>跟我說說妳在做什麼，哪一件事一直放著沒動。我們一起挑出妳最想完成的那一件，也看看這堂課適不適合妳。聊完再決定就好。</p></div></li>
+    <li><span>第 1 堂</span><h3>讓它認識妳</h3><div class="sc s1" aria-hidden="true"><b>我的背景</b><i class="chip">按摩師</i><i class="chip">帶女人圈</i><i class="chip">說話慢慢的</i><i class="chip">怕太商業</i></div><div class="tx"><p>AI 寫出來的東西不像妳，常常是因為它還不認識妳。我們一起裝好工具，寫下妳的工作、妳的服務、妳說話的方式，再接上 Google 和 Canva。</p><p class="take">帶走：一份「我的背景」，以後不用每次從頭介紹自己。</p></div></li>
+    <li><span>第 2 堂</span><h3>做出妳的網頁</h3><div class="sc s2" aria-hidden="true"><i class="bar0"></i><i class="hero0">我的服務</i><i class="box"></i><i class="box"></i><i class="box"></i><i class="cta">預約</i></div><div class="tx"><p>把放在腦中很久的服務，變成一個打得開的網址。妳負責說想要什麼感覺，看著它一點一點長出來，不喜歡就再改。</p><p class="take">帶走：一頁自己的網站，可以直接傳給客人。</p></div></li>
+    <li><span>第 3 堂</span><h3>寫出像妳的文字</h3><div class="sc s3" aria-hidden="true"><i class="ty t1">謝謝妳今天來。</i><i class="ty t2">記得喝點溫水，</i><i class="ty t3">早一點睡。</i></div><div class="tx"><p>把妳真正寫過的文字給它看，讓它學妳的語氣。給客人的回饋信、每週的貼文，都可以做成妳自己的模板。最後那一眼，還是由妳來看。</p><p class="take">帶走：一套說一句話就能開始的寫作模板。</p></div></li>
+    <li><span>第 4 堂</span><h3>資料庫、預約、收款</h3><div class="sc s4" aria-hidden="true"><i class="nd">報名</i><i class="ln"></i><i class="nd">名單</i><i class="ln"></i><i class="nd">收款</i><i class="ok">完成了</i></div><div class="tx"><p>客人的資料散在 LINE、表單和筆記本裡，要找一個人得翻半天。我們把名單、預約和收款接成一條路，再學會用手機遙控電腦裡的 Claude。</p><p class="take">帶走：一個記得住每位客人的資料庫，和一條從報名到付款的流程。</p></div></li>
   </ol>
 </div></section>
 
@@ -249,6 +286,19 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
   </div>
 </div></section>
 
+<section class="why" id="why"><div class="in">
+  <h2>為什麼是欣妙</h2>
+  <div class="letter">
+    <p class="big">我的本行是陪產。</p>
+    <p>這幾年，我在產前、產中、產後，陪過近百位女性和她們的家庭。陪產的時候，我不能替她生，也不會催她快一點。她覺得自己不行的那一刻，我在旁邊。</p>
+    <p>後來我發現，把一個放在心裡很久的作品做出來，也很像生孩子。會期待、會害怕，快完成的時候還會想放棄。</p>
+    <p>我不是工程師。我的網站、測驗、客人的資料庫，都是一次一次卡住，再一次一次問出來的。所以妳卡住的時候，我懂那種想關掉電腦的心情。</p>
+    <p>妳的作品還是由妳生出來，我陪妳。</p>
+    <p class="sign">欣妙 Milliya</p>
+  </div>
+  <ul class="facts"><li>兩個孩子的媽媽</li><li>溫柔生產陪產員，陪伴過近百位女性與產家</li><li>帶完兩梯 AI 陪跑團體班</li><li><a href="https://birthwithmilliya.com/about/" target="_blank" rel="noopener">更多關於我</a></li></ul>
+</div></section>
+
 <section class="end"><div class="in">
   <h2>先聊聊，再決定</h2>
   <p>填一份申請，我們約 30 分鐘免費對談。聊完覺得不適合，也沒關係。</p>
@@ -278,6 +328,24 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
     var mid=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-49% 0px -49% 0px'});
     cards.forEach(function(c){mid.observe(c)});
   }
+})();
+</script>
+<script>
+(function(){
+  // 四堂課：進度線跟著捲動往下走，走到哪一堂，哪一堂就動起來
+  var ol=document.querySelector('.steps');if(!ol)return;
+  var li=[].slice.call(ol.children),cur=-1,busy=false;
+  function go(i){if(i===cur)return;cur=i;li.forEach(function(l,n){l.classList.toggle('now',n===i)})}
+  function run(){
+    busy=false;
+    var r=ol.getBoundingClientRect(),m=innerHeight*.55,p=(m-r.top-34)/(r.height-68),a=-1;
+    ol.style.setProperty('--p',Math.min(1,Math.max(0,p)));
+    li.forEach(function(l,n){var past=l.getBoundingClientRect().top+48<=m;l.classList.toggle('past',past);if(past)a=n});
+    go(r.bottom<0?-1:a);
+  }
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(run)}},{passive:true});
+  addEventListener('resize',run);run();
+  if(matchMedia('(hover:hover)').matches)li.forEach(function(l,n){l.addEventListener('pointerenter',function(){go(n)})});
 })();
 </script>
 </body></html>
