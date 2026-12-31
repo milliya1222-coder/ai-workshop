@@ -52,6 +52,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 .ba small{display:block;font-size:14px;color:var(--soft)}
 .ba .b{color:var(--soft)}.ba .a{font-size:19px;font-weight:500;line-height:1.7}
 @media(max-width:760px){.ba article{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
+.one{margin:30px 0 64px}.one .tagl{color:var(--copper);font-weight:500;margin:0 0 16px}
+.days{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}.days>div{border-radius:18px;padding:30px 32px;background:#e6efee}
+.days small{display:block;font-size:15px;color:var(--soft);margin-bottom:10px}.days p{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.85}
+.days .wow{background:var(--deep);color:#eef5f4}.days .wow small{color:#c3d6d5}.days .wow b{display:block;font:600 clamp(25px,3.2vw,35px)/1.5 "Noto Serif TC",serif;color:#f6d0ba}
+.days .nx{margin-top:16px}
+.one .rec{margin:22px 0 0;font:600 clamp(18px,2.1vw,22px)/1.7 "Noto Serif TC",serif;overflow-wrap:anywhere}
+@media(max-width:760px){.days{grid-template-columns:minmax(0,1fr);gap:14px}.days>div{padding:24px 20px}}
 .say2{padding:48px 0 4px}
 .more{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:44px}
 .more p{grid-column:span 2;background:#e6efee;border-radius:14px;padding:26px 28px}.more p:nth-child(even){background:#fbf3ed}.more p:nth-child(n+4){grid-column:span 3}.more span{display:block;color:var(--soft);font-size:15px;margin-top:8px}
@@ -220,6 +227,16 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
 
 <section class="voices" id="voices"><div class="in">
   <h2>來之前，她們也怕</h2>
+  <div class="one">
+    <p class="tagl">一位一對一學員，自己發的限動和傳來的訊息</p>
+    <div class="days">
+      <div><small>第 1 堂那天</small><p>「我決定放下什麼都自己來的執著，開始學習 AI……我終於從排斥 AI 到期待用 AI 幫助自己完成靈魂想做的事，實在好期待🧡」</p></div>
+      <div class="wow"><small>第 2 堂那天</small><p><b>「好誇張好誇張，</b>今天教用 Claude Code 架設個人網站，做 Google 表單和串接，<b>不到一小時就用好了！</b>之後再把細節串上去網站，但有個雛形了🧡」</p><p class="nx">「我在 10 分鐘內做出了一個網頁……實在太厲害了～」</p></div>
+      <div><small>隔天凌晨 4:23</small><p>「哈哈，深夜睡不著覺，把我之前跟 GPT 聊的品牌建置放進 Claude Code 更新網站……看完成品雞皮疙瘩，就像魔法一般，把心中念想呈現在眼前」</p></div>
+      <div class="wow"><small>課後，自己做出一份解讀報告</small><p><b>「以前弄三天的事情，30 分鐘完成了欸🤣」</b></p><p class="nx">「真的！！超感動」</p></div>
+    </div>
+    <p class="rec">「突然發現過去的積累，一切都值得～」<br>「好推薦有品牌服務的人找 @birth.with.milliya 一對一 AI 陪跑」</p>
+  </div>
   <p class="lead">以下是前兩梯團體班學員的原話，經本人同意分享。</p>
   <p class="say">「前面好長的停頓與休息，走得很不輕鬆，現在想起來，這份長長的沉澱是種醞釀。我剛剛用 AI 做了瑜伽課程的滿月牌卡，也成功上架 GitHub……原來也可以完成這些。」</p>
   <p class="who">宥妤</p>
