@@ -97,6 +97,24 @@ details p{padding:0 0 22px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
 .grid a{text-decoration:none;color:var(--ink);display:block}.grid img{border-radius:10px;border:1px solid var(--line);transition:transform .2s}.grid a:hover img{transform:translateY(-4px)}
 .grid b{display:block;margin-top:12px;font:600 18px "Noto Serif TC",serif;color:var(--copper)}.grid span{display:block;font-size:15px;line-height:1.6;color:var(--soft);margin-top:2px}
+.works .grid{perspective:1200px}
+.works .win{position:relative;margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;padding-top:20px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .3s}
+.works .win::before{content:"";position:absolute;left:10px;top:7px;width:6px;height:6px;border-radius:50%;background:#dba488;box-shadow:11px 0 #c9d8d7,22px 0 #c9d8d7}
+.works .view{margin:0;aspect-ratio:16/10;overflow:hidden;container-type:size}
+.works .view img{display:block;width:100%;height:auto;border:0;border-radius:0;transform:translateY(0)}
+.works .win::after{content:"";position:absolute;inset:20px 0 0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.works em{position:absolute;right:10px;bottom:10px;z-index:1;font-style:normal;font-size:14px;line-height:1;padding:8px 12px;border-radius:99px;background:var(--copper);color:#fff;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.works a:hover .win,.works a:focus-visible .win,.works a.on .win{box-shadow:0 16px 34px rgba(46,75,80,.2)}
+.works a:hover em,.works a:focus-visible em,.works a.on em{opacity:1;transform:none}
+@media(hover:hover){.works a:hover .win::after{opacity:1}}
+@media(max-width:560px){.works em{right:6px;bottom:6px;font-size:11px;padding:5px 8px}}
+@media(prefers-reduced-motion:no-preference){
+.works .view img{transition:transform .9s ease-out}
+.works a:hover .long img,.works a:focus-visible .long img,.works a.on .long img{transform:translateY(calc(-100% + 100cqh));transition:transform 6s cubic-bezier(.35,.05,.45,1) .25s}
+.works a:hover .win:not(.long) img,.works a:focus-visible .win:not(.long) img,.works a.on .win:not(.long) img{transform:scale(1.14);transition:transform 2.4s ease-out}
+.works a.wait{opacity:0;transform:translateY(34px)}
+.works a.show{transition:opacity .7s ease-out var(--d,0s),transform .7s cubic-bezier(.2,.7,.3,1) var(--d,0s)}
+}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
 .end{background:linear-gradient(105deg,#dfe9e9,#c4d5d4);text-align:center}
 .end p{color:var(--soft);margin:0 auto 26px;max-width:32em}
@@ -211,16 +229,16 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
 
 <section class="works" id="works"><div class="in">
   <h2><span class="nb">她們做出來的，</span><span class="nb">都已經在網路上了</span></h2>
-  <p class="lead">團體班結業學員的作品，點進去就能看、能玩、能抽卡。</p>
+  <p class="lead">團體班結業學員的作品。滑到哪一張，就先讓妳看一眼，點進去能逛、能玩、能抽卡。</p>
   <div class="grid">
-    <a href="https://lighthand-lomilomi.github.io/lomilomi-lighthand/" target="_blank" rel="noopener"><img src="works/elf.jpg" alt="精靈的作品：光之手 Lomi Lomi 預約網站" width="720" height="450" loading="lazy"><b>精靈</b><span>光之手 Lomi Lomi 預約網站</span></a>
-    <a href="https://personality-test-tfl.netlify.app/" target="_blank" rel="noopener"><img src="works/yuwen1.jpg" alt="郁文的作品：「妳最需要什麼樣的女性支持？」心理測驗" width="720" height="450" loading="lazy"><b>郁文</b><span>「妳最需要什麼樣的女性支持？」心理測驗</span></a>
-    <a href="https://gong-bath.kumudsfreqs.live" target="_blank" rel="noopener"><img src="works/chenti3.jpg" alt="Chenti的作品：海潮銅鑼，銅鑼浴活動網站" width="720" height="450" loading="lazy"><b>Chenti</b><span>海潮銅鑼，銅鑼浴活動網站</span></a>
-    <a href="https://shaktiyoyo.github.io/gemini-fullmoon-cards/" target="_blank" rel="noopener"><img src="works/youyu.jpg" alt="宥妤的作品：靜懿月亮牌卡，點一下抽一張" width="720" height="450" loading="lazy"><b>宥妤</b><span>靜懿月亮牌卡，點一下抽一張</span></a>
-    <a href="https://yiinning.github.io/web/" target="_blank" rel="noopener"><img src="works/yining.jpg" alt="亦寧的作品：兒童手作與親子課程的個人網站" width="720" height="450" loading="lazy"><b>亦寧</b><span>兒童手作與親子課程的個人網站</span></a>
-    <a href="https://seedofjoycards.netlify.app/daily/" target="_blank" rel="noopener"><img src="works/chenti1.jpg" alt="Chenti的作品：大地的喜悅之籽，每日線上抽卡" width="720" height="450" loading="lazy"><b>Chenti</b><span>大地的喜悅之籽，每日線上抽卡</span></a>
-    <a href="https://oracle-cards-tfl.netlify.app/" target="_blank" rel="noopener"><img src="works/yuwen2.jpg" alt="郁文的作品：女子的市，大地神諭卡" width="720" height="450" loading="lazy"><b>郁文</b><span>女子的市，大地神諭卡</span></a>
-    <a href="https://rent-space.kumudsfreqs.live" target="_blank" rel="noopener"><img src="works/chenti5.jpg" alt="Chenti的作品：士林療癒空間的租借網站" width="720" height="450" loading="lazy"><b>Chenti</b><span>士林療癒空間的租借網站</span></a>
+    <a href="https://lighthand-lomilomi.github.io/lomilomi-lighthand/" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/elf-long.jpg" alt="精靈的作品：光之手 Lomi Lomi 預約網站" width="640" height="1115" loading="lazy"></span><em>進去逛逛</em></span><b>精靈</b><span>光之手 Lomi Lomi 預約網站</span></a>
+    <a href="https://personality-test-tfl.netlify.app/" target="_blank" rel="noopener"><span class="win"><span class="view"><img src="works/yuwen1.jpg" alt="郁文的作品：「妳最需要什麼樣的女性支持？」心理測驗" width="720" height="450" loading="lazy"></span><em>進去逛逛</em></span><b>郁文</b><span>「妳最需要什麼樣的女性支持？」心理測驗</span></a>
+    <a href="https://gong-bath.kumudsfreqs.live" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/chenti3-long.jpg" alt="Chenti的作品：海潮銅鑼，銅鑼浴活動網站" width="640" height="845" loading="lazy"></span><em>進去逛逛</em></span><b>Chenti</b><span>海潮銅鑼，銅鑼浴活動網站</span></a>
+    <a href="https://shaktiyoyo.github.io/gemini-fullmoon-cards/" target="_blank" rel="noopener"><span class="win"><span class="view"><img src="works/youyu.jpg" alt="宥妤的作品：靜懿月亮牌卡，點一下抽一張" width="720" height="450" loading="lazy"></span><em>進去逛逛</em></span><b>宥妤</b><span>靜懿月亮牌卡，點一下抽一張</span></a>
+    <a href="https://yiinning.github.io/web/" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/yining-long.jpg" alt="亦寧的作品：兒童手作與親子課程的個人網站" width="640" height="901" loading="lazy"></span><em>進去逛逛</em></span><b>亦寧</b><span>兒童手作與親子課程的個人網站</span></a>
+    <a href="https://seedofjoycards.netlify.app/daily/" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/chenti1-long.jpg" alt="Chenti的作品：大地的喜悅之籽，每日線上抽卡" width="640" height="774" loading="lazy"></span><em>進去逛逛</em></span><b>Chenti</b><span>大地的喜悅之籽，每日線上抽卡</span></a>
+    <a href="https://oracle-cards-tfl.netlify.app/" target="_blank" rel="noopener"><span class="win"><span class="view"><img src="works/yuwen2.jpg" alt="郁文的作品：女子的市，大地神諭卡" width="720" height="450" loading="lazy"></span><em>進去逛逛</em></span><b>郁文</b><span>女子的市，大地神諭卡</span></a>
+    <a href="https://rent-space.kumudsfreqs.live" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/chenti5-long.jpg" alt="Chenti的作品：士林療癒空間的租借網站" width="640" height="725" loading="lazy"></span><em>進去逛逛</em></span><b>Chenti</b><span>士林療癒空間的租借網站</span></a>
   </div>
 </div></section>
 
@@ -230,4 +248,29 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">填申請</a>
 </div></section>
 <footer>欣妙在陪你・Birth with Milliya　<a href="https://line.me/R/ti/p/@859uhxmv">LINE @birthwithmilliya</a></footer>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.works .grid a'));
+  if(!cards.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  // 進場：一張接一張浮上來
+  var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');e.target.classList.remove('wait');seen.unobserve(e.target)}})},{threshold:.05});
+  cards.forEach(function(c,i){c.style.setProperty('--d',(i%4)*.1+'s');c.classList.add('wait');seen.observe(c)});
+  if(matchMedia('(hover:hover)').matches){
+    // 電腦：跟著滑鼠微微傾斜
+    cards.forEach(function(c){
+      var w=c.querySelector('.win');
+      c.addEventListener('pointermove',function(e){
+        var r=w.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+        w.style.setProperty('--ry',(x-.5)*9+'deg');w.style.setProperty('--rx',(.5-y)*7+'deg');
+        w.style.setProperty('--mx',x*100+'%');w.style.setProperty('--my',y*100+'%');
+      });
+      c.addEventListener('pointerleave',function(){w.style.setProperty('--rx','0deg');w.style.setProperty('--ry','0deg')});
+    });
+  }else{
+    // 手機：滑到畫面中間的那一排自己動
+    var mid=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-49% 0px -49% 0px'});
+    cards.forEach(function(c){mid.observe(c)});
+  }
+})();
+</script>
 </body></html>
