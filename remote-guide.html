@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>圖文教學｜手機遙控妳的桌機（Cowork＋Remote Control）・使命落地 AI 陪跑工作坊</title>
+<title>圖文教學｜手機遙控妳的桌機（Remote Control＋Cowork）・使命落地 AI 陪跑工作坊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -56,6 +56,12 @@
   .qr::after{content:"⌂";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#2c2540;background:#EDE6E2;width:34px;height:34px;margin:auto;border-radius:8px}
   .qr-lbl{font-size:.7rem;color:var(--muted);text-align:center;margin-top:6px;font-family:"Space Mono",monospace}
 
+  .panel-mock{width:230px;background:#fff;color:#2b2733;border-radius:14px;padding:14px 14px 10px;box-shadow:0 20px 46px -22px rgba(0,0,0,.75);font-size:.84rem}
+  .panel-mock .pt{font-weight:700;margin-bottom:6px}
+  .panel-mock .pr{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-radius:8px}
+  .panel-mock .pr.hot{background:#FFF3B8;font-weight:700}
+  .panel-mock .sw{width:32px;height:18px;border-radius:99px;background:#2F7DE1;position:relative;flex:0 0 auto}
+  .panel-mock .sw::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
   .num-badge{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--grad);color:#241320;font-family:"Space Mono",monospace;font-weight:700;align-items:center;justify-content:center;font-size:1rem;margin-right:8px;vertical-align:middle}
   .tabs{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
   .tabpill{border:1px solid var(--panel-line);border-radius:999px;padding:8px 16px;font-size:.86rem;color:var(--muted)}
@@ -76,10 +82,10 @@
 <div class="wrap">
 
   <div class="intro">
-    <p>今晚我們學<strong>兩種官方方式</strong>，讓妳人在外面、也能請家裡電腦的 Claude 繼續幫妳做事：</p>
+    <p>這裡教<strong>兩種官方方式</strong>，讓妳人在外面、也能請家裡電腦的 Claude 繼續幫妳做事：</p>
     <div class="tabs" style="margin-top:10px">
-      <span class="tabpill on">① Cowork —— 手機打字派任務</span>
-      <span class="tabpill on">② Remote Control —— 掃 QR 接手</span>
+      <span class="tabpill on">① Remote Control —— 接同一個對話</span>
+      <span class="tabpill on">② Cowork —— 派一件新任務</span>
     </div>
   </div>
 
@@ -97,141 +103,101 @@
     <p class="cap"><b>桌機＝妳的工作室，Claude＝裡面的助理。</b>手機只是「對講機」——<br>妳在外面出一張嘴，<b>真正動手做事的，永遠是妳家那台電腦</b>。</p>
   </div>
 
-  <!-- ================= 方式 ① Cowork ================= -->
-  <h2>// 方式 ①：Cowork —— 像傳訊息一樣派任務</h2>
+  <!-- ================= 方式 ① Remote Control ================= -->
+  <h2>// 方式 ①：Remote Control —— 打開開關，手機接同一個對話</h2>
+  <p class="muted">妳在電腦上聊到一半，出門後用手機<b>接著同一個對話</b>。開關就在 Claude App 裡，不用碰終端機，也不用掃 QR。</p>
+  <div class="warn"><b>先備好：</b>①電腦裝好 <b>Claude 桌面版 App</b>　②手機裝 <b>Claude App</b>，登入<b>同一個帳號</b>　③ Pro / Max 方案　④遙控時<b>電腦要醒著、App 要開著</b></div>
 
-  <div class="tip" style="border-color:rgba(226,155,134,.55);background:rgba(226,155,134,.1)">
-    <b>✨ 最快的設定法：一句 <code class="inl">/setup-cowork</code></b><br>
-    懶得記下面的設定步驟？開一個<b>新的 Cowork 對話</b>，打 <code class="inl">/setup-cowork</code> 再按 Enter——Claude 會<b>一步一步帶妳把 Cowork 設好</b>，最後還給妳幾句「馬上能用的起手 prompt」，不是丟妳一個空白畫面。<br>
-    <span style="color:var(--rose-bright);font-weight:600">🎁 現在到 8/5，Cowork 用量加倍</span>——正好趁這波多接幾次任務。
+  <div class="stage">
+    <div class="art">
+      <div class="panel-mock">
+        <div class="pt">Environment</div>
+        <div class="pr"><span>💻 Local</span></div>
+        <div class="pr"><span>📁 妳的資料夾</span></div>
+        <div class="pr hot"><span>🖥️ Remote Control</span><i class="sw"></i></div>
+      </div>
+      <p class="qr-lbl">示意圖・電腦 App 右側面板</p>
+    </div>
+    <div class="txt">
+      <p><span class="num-badge">1</span><b>電腦：打開 Remote Control 開關</b></p>
+      <p class="muted" style="margin-top:6px">在 Claude App 的 <b>Code</b> 分頁打開一個對話，看右邊面板的 <b>Environment</b>，把 <b>Remote Control</b> 打開。<br>沒看到面板？把視窗拉寬，或按右上角的面板按鈕。<br>還是找不到，就在對話框打 <code class="inl">/remote-control</code>，效果一樣。</p>
+    </div>
   </div>
-
-  <p class="muted">想自己一步步弄清楚設定的姊妹，看下面詳細版就好 👇</p>
-  <div class="warn"><b>先備一次（只做一次）：</b>①電腦裝好 <b>Claude 桌面版 App</b>　②手機裝 <b>Claude App</b>，登入<b>同一個帳號</b>　③把手機和電腦<b>配對</b>一次。需要 Pro / Max 方案。</div>
 
   <div class="stage">
     <div class="art">
       <div class="phone">
         <div class="notch"></div>
-        <div class="apptop"><span class="rose"></span> Claude</div>
+        <div class="apptop"><span class="rose"></span> Claude ・ Code</div>
         <div class="sidebar">
-          <div class="row2">💬 Chat</div>
-          <div class="row2 on">🤖 Cowork ←在這裡</div>
-          <div class="row2">💻 Code</div>
+          <div class="row2 on">💻 剛剛那個對話 ←點這</div>
+          <div class="row2" style="color:var(--muted)">· 其他對話</div>
         </div>
       </div>
     </div>
     <div class="txt">
-      <p><span class="num-badge">1</span><b>打開手機 Claude App，點側邊欄的 Cowork</b></p>
-      <p class="muted" style="margin-top:6px">Cowork 就是「會幫妳跑多步驟任務的助理」。第一次進去，它會問要不要連上妳的電腦——點<b>同意</b>就好。</p>
+      <p><span class="num-badge">2</span><b>手機：點 Code，選剛剛那個對話</b></p>
+      <p class="muted" style="margin-top:6px">打開手機 Claude App，點 <b>Code</b>（只看到圖示的話，是方框裡有 <b>&lt; &gt;</b> 的那個），清單裡就有妳電腦上的對話，點進去就接上了。</p>
     </div>
   </div>
+
+  <div class="stage">
+    <div class="art">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="apptop"><span class="rose"></span> Claude ・ Code</div>
+        <div class="msg me"><span class="who">妳（手機）</span>顯示這台電腦的名稱</div>
+        <div class="msg ai"><span class="who">Claude（在妳電腦上）</span>這台電腦叫做…</div>
+      </div>
+    </div>
+    <div class="txt">
+      <p><span class="num-badge">3</span><b>確認接上，然後開始交代</b></p>
+      <p class="muted" style="margin-top:6px">請它顯示電腦名稱，出現<b>妳家電腦的名字</b>就對了。之後在手機打字，就是在電腦上工作。</p>
+    </div>
+  </div>
+
+  <div class="tip"><b>🌟 想以後每個新對話都自動連上？</b><br>電腦 App 打開 <b>Settings → Code</b>（有些版本叫 Claude Code），找到 <b>Use Remote Control from your phone and other devices</b>，選 <b>Continue and start new sessions</b>。這樣也能從手機開新對話。<br>妳的版本如果是 <b>Connect new sessions to Remote Control</b> 這個開關，打開就好。</div>
+
+  <!-- ================= 方式 ② Cowork ================= -->
+  <h2>// 方式 ②：Cowork —— 從手機派一件新任務</h2>
+  <p class="muted">不是接著聊，而是想到一件新的事，直接交代出去。</p>
 
   <div class="stage">
     <div class="art">
       <div class="phone">
         <div class="notch"></div>
         <div class="apptop"><span class="rose"></span> Cowork</div>
-        <div class="msg me"><span class="who">妳</span>幫我把桌面「陪產逐字稿/E」那個資料夾裡最新的錄音，整理成這次的精華重點 🌷</div>
-        <div class="pill-btn">派給我的電腦 ▸</div>
+        <div class="msg note">Devices：💻 妳的電腦</div>
+        <div class="msg me"><span class="who">妳</span>幫我把「活動照片」資料夾裡的檔案，依日期整理好 🌷</div>
       </div>
     </div>
     <div class="txt">
-      <p><span class="num-badge">2</span><b>打字交代一件事，就像傳 LINE 給助理</b></p>
-      <p class="muted" style="margin-top:6px">用<b>自然的話</b>講清楚「要它做什麼、東西在哪」。越具體越好。<br>按下送出 → 它就把任務<b>派回妳家的電腦</b>去做。</p>
+      <p><span class="num-badge">1</span><b>手機 App 打開 Cowork，在 Devices 選妳的電腦</b></p>
+      <p class="muted" style="margin-top:6px">再打字交代「要做什麼、東西在哪」，越具體越好。它要用電腦裡的資料夾時，會先問妳。</p>
+      <p style="margin-top:14px"><span class="num-badge">2</span><b>電腦醒著、App 開著，它就能動手</b></p>
+      <p class="muted" style="margin-top:6px">不需要電腦檔案的任務會在雲端跑，電腦關著也能繼續。</p>
     </div>
   </div>
 
-  <div class="stage">
-    <div class="art">
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="apptop"><span class="rose"></span> Cowork</div>
-        <div class="msg note">💻 妳的電腦正在做…</div>
-        <div class="msg ai"><span class="who">Claude</span>整理好了！這次的精華我抓了 12 條、分 5 類，也存回 Google 試算表了 ✅</div>
-        <div class="msg note">🔔 任務完成・點開看成品</div>
-      </div>
-    </div>
-    <div class="txt">
-      <p><span class="num-badge">3</span><b>電腦在家默默做，做好通知妳</b></p>
-      <p class="muted" style="margin-top:6px">妳可以收起手機去忙別的。它做完會<b>推播通知</b>，成品也看得到。<br>⚠️ 過程中<b>電腦要醒著、Claude 桌面版要開著</b>（就像助理得在工作室裡）。</p>
-    </div>
-  </div>
-
-  <div class="tip"><b>🌟 Cowork 一句話</b><br>打開 Cowork → 打字交代 → 電腦幫妳做 → 通知妳。最省事、最不用碰終端機。</div>
-
-  <!-- ================= 方式 ② Remote Control ================= -->
-  <h2>// 方式 ②：Remote Control —— 掃 QR，手機接手操控</h2>
-  <p class="muted">這個是「接手正在跑的工作」：妳在電腦開好，出門後用手機<b>繼續同一個對話</b>。妳課堂上裝的 Claude Code（終端機）就能用，不用另外裝 App。</p>
-
-  <div class="stage">
-    <div class="art">
-      <div class="term">
-        <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-        <div><span class="p">你＄</span> <span class="u">claude remote-control</span></div>
-        <div class="o">✓ 已開啟遠端遙控</div>
-        <div class="o">掃描 QR 或用手機開啟連結：</div>
-        <div class="qr"></div>
-        <div class="qr-lbl">▢ 按空白鍵顯示 QR</div>
-      </div>
-    </div>
-    <div class="txt">
-      <p><span class="num-badge">1</span><b>在電腦打一句指令，它給妳一把「鑰匙」</b></p>
-      <div class="prompt"><span class="tag">電腦打這個</span>claude remote-control</div>
-      <p class="muted" style="margin-top:6px">它會跑出一個 <b>QR code</b> 和一串網址——這就是連進妳工作室的<b>鑰匙 🔑</b>。</p>
-    </div>
-  </div>
-
-  <div class="stage">
-    <div class="art">
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="apptop">📷 相機</div>
-        <div class="qr" style="margin-top:14px"></div>
-        <div class="msg note" style="margin-top:12px">🔗 開啟 claude.ai/code 連結？</div>
-      </div>
-    </div>
-    <div class="txt">
-      <p><span class="num-badge">2</span><b>手機相機掃那個 QR</b></p>
-      <p class="muted" style="margin-top:6px">用手機<b>相機</b>對著電腦螢幕上的 QR 掃一下 → 點開跳出的連結<br>（沒有 Claude App 的話，在電腦打 <code class="inl">/mobile</code> 會給妳下載 App 的 QR）。</p>
-    </div>
-  </div>
-
-  <div class="stage">
-    <div class="art">
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="apptop"><span class="rose"></span> Claude Code ・🟢 已連線</div>
-        <div class="msg me"><span class="who">妳（手機）</span>把剛剛那篇貼文改得再溫暖一點，最後加一句行動呼籲</div>
-        <div class="msg ai"><span class="who">Claude（在妳電腦上）</span>好，我改好了，這是新版本…</div>
-      </div>
-    </div>
-    <div class="txt">
-      <p><span class="num-badge">3</span><b>手機跟電腦變成「同一個對話」</b></p>
-      <p class="muted" style="margin-top:6px">接上後，妳在手機打字＝在電腦上工作。看到<b>綠點🟢＋妳電腦的名字</b>，就代表真的接通了。<br>它動手前一樣會問妳、要同意才做——<b>跟在電腦上一樣安全</b>。</p>
-    </div>
-  </div>
-
-  <div class="tip"><b>🌟 Remote Control 一句話</b><br>電腦打 <code class="inl">claude remote-control</code> → 手機掃 QR → 同一個對話接著聊。跑久了它會推播通知妳。</div>
+  <div class="tip"><b>看過舊教學的姊妹：</b>以前「手機和電腦配對」的 Dispatch 已經停用，現在不用配對，選 Devices 就好。</div>
 
   <!-- ================= 邊界 + 安全 ================= -->
   <h2>// 什麼手機丟給它好用、什麼留電腦</h2>
   <div class="tip"><b>📱 手機交代超好用</b><br>
-  🟢 跑流程：「整理這次陪伴的錄音」🟢 寫東西：「把這個感觸寫成 3 版貼文」🟢 查東西：「我上次那篇寫到哪」</div>
+  🟢 跑流程：「整理這次陪伴的錄音」🟢 寫東西：「把這個感觸寫成 3 版貼文」🟢 查東西：「我上次那篇寫到哪」🟢 傳照片：在手機對話裡直接附上就可以</div>
   <div class="warn"><b>💻 這幾件留電腦 / 要繞路</b><br>
-  ⚠️ 手機的<b>照片</b>要給它 → 先放進 Google 雲端硬碟，它才拿得到<br>
-  ⚠️ 要它<b>幫妳點網頁按鈕</b> → 助理只在工作室動手，不幫妳操作瀏覽器<br>
+  ⚠️ 電腦<b>睡著或 App 關掉</b> → 手機就連不上，出門前先確認<br>
   ⚠️ 要<b>妳本人點的授權彈窗</b> → 有些門只有妳能開，留到回電腦</div>
 
   <h2>// 會不會危險？會不會很難？</h2>
   <div class="step"><ul>
-    <li><b>別人會連進來嗎？</b>　那把鑰匙（QR／配對）是<b>妳自己的</b>，別給別人就好。全程加密。</li>
+    <li><b>別人會連進來嗎？</b>　只有<b>登入妳帳號</b>的裝置看得到，帳號別借人就好。</li>
     <li><b>要另外花錢嗎？</b>　兩個都含在妳的 <b>Pro／Max</b> 方案裡，沒有額外費用。</li>
     <li><b>怕用手機弄壞。</b>　它動手前都會問妳，<b>跟在電腦上一樣安全</b>。想停，一樣可以停。妳<b>不會弄壞任何東西</b>。</li>
   </ul></div>
 
   <div class="hw">
-    <h3>🎒 今晚的小練習</h3>
+    <h3>🎒 小練習</h3>
     <p>選<b>一種</b>方式接上一次，交代它做一件小事——整理個東西、寫句貼文都行。</p>
     <p style="margin-top:8px">接上了、或卡住了，<b>都拍給我看</b> 🌷 我們一起解。</p>
   </div>
