@@ -111,6 +111,19 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offs
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes mark{from{background-size:0 38%}to{background-size:100% 38%}}
+.chat{display:flex;align-items:center;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin-top:54px;padding:24px 28px;border-radius:16px;background:#fbeee6;color:var(--ink)}
+.chat p{margin:0!important}.chat b{display:block;font:600 clamp(18px,2.1vw,21px)/1.5 "Noto Serif TC",serif}.chat span{display:block;color:var(--soft);font-size:15px;margin-top:2px}.chat .btn{margin:0;flex:none}
+.heart .chat{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(219,164,136,.4)}.heart .chat span{color:#b4c8c8}
+.agent{background:var(--fog)}.agent .task{display:inline-block;margin:0 0 20px;padding:9px 18px;border-radius:99px;background:var(--deep);color:#fff;font-size:16px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}.vs>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px}.vs .hi{border:2px solid var(--copper)}
+.vs ol{list-style:none;margin:16px 0 0;padding:0}.vs li{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);line-height:1.6}
+.vs small{flex:none;width:34px;text-align:center;border-radius:6px;font-size:14px;line-height:24px;background:#fbeee6;color:#8a4524}.vs .ai small{background:var(--deep);color:#fff}
+.agent .diff{font-size:clamp(21px,2.6vw,26px);margin:48px 0 10px}.agent .dt{color:var(--soft);max-width:42em;margin:0 0 14px}.agent .dt span{display:block;font-size:15px}
+.end .how{font-size:15px;margin:18px auto 0}
+.float{position:fixed;right:22px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;padding:14px 22px;border-radius:99px;background:var(--copper);color:#fff;text-decoration:none;font-weight:500;box-shadow:0 10px 26px rgba(34,56,60,.3);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s}
+.float.up{opacity:1;visibility:visible;transform:none}.float:focus-visible{outline:3px solid #dba488;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.vs.play li{animation:pop .5s ease-out both}.vs.play li:nth-child(2){animation-delay:.5s}.vs.play li:nth-child(3){animation-delay:1s}.vs.play li:nth-child(4){animation-delay:1.5s}}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}.vs>div{padding:22px 20px}.chat{padding:22px 20px;margin-top:40px}.float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:12px 18px;font-size:16px}}
 .own{background:#fff}.own .own2{font-size:clamp(21px,2.6vw,26px);margin:58px 0 20px}.own .note{color:var(--soft);max-width:44em;margin:34px 0 0}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .tabs button{font-family:inherit;font-size:17px;font-weight:500;line-height:1.3;color:var(--ink);background:var(--fog);border:1px solid var(--line);border-radius:99px;padding:12px 22px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -179,13 +192,13 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
 </style>
 </head>
 <body>
-<nav><div class="in"><b>欣妙在陪你</b><a href="#voices">她們的話</a><a href="#plan">四堂課</a><a href="#jan">小班</a><a href="#fee">費用</a><a href="#works">學員作品</a><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">填申請</a></div></nav>
+<nav><div class="in"><b>欣妙在陪你</b><a href="#voices">她們的話</a><a href="#plan">四堂課</a><a href="#jan">小班</a><a href="#fee">費用</a><a href="#works">學員作品</a><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">免費聊聊</a></div></nav>
 
 <section class="hero"><div class="in">
   <div class="t">
     <h1>妳心裡那個作品，<br>我陪妳把它生出來</h1>
     <p>四堂課，用 AI 把一個妳真正想完成的東西，從零做到上線。不用會寫程式，用妳自己的工作當教材。</p>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">先聊聊，填申請</a>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">先跟欣妙免費聊聊</a>
     <p class="meta">1/8 開始的小班已額滿。一月其他時間和二月可以再開，歡迎來敲碗。</p>
   </div>
   <div class="ph" role="img" aria-label="欣妙站在彩虹色的牆前微笑，雙手在肚子前比成一顆心"></div>
@@ -195,11 +208,14 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
   <h2>想學 AI，<span class="nb">又覺得自己一個人學不來</span></h2>
   <p class="lead">大家好像都會了，只有我還站在門口。這些話，妳是不是也在心裡說過？</p>
   <div class="wish">
+    <div><i aria-hidden="true">😥</i><h3>「大家都在用 AI，我是不是落後了？」</h3><p>每天滑到新工具，越看越慌。名詞還沒記住，下一個又出來了。</p><p class="ans">不用每一個都追。先把一個用在妳的工作上，用熟了，再看下一個。</p></div>
+    <div><i aria-hidden="true">😵‍💫</i><h3>「教學這麼多，我不想亂學亂用」</h3><p>東買一堂、西存一支，工具裝了一堆，真的留下來用的沒幾個。</p><p class="ans">我們先看妳的工作需要什麼，再決定學什麼。用不到的，我會直接跟妳說。</p></div>
     <div><i aria-hidden="true">😰</i><h3>「我是不是學不會？」</h3><p>影片存了好幾支，打開第一步就卡住。旁邊沒有人可以問，最後默默把視窗關掉。</p><p class="ans">這四堂我都在。妳卡在哪裡，我們就停在哪裡一起弄。</p></div>
     <div><i aria-hidden="true">😣</i><h3>「問這個，會不會很笨？」</h3><p>滿滿的術語聽不懂，想舉手又怕耽誤大家，只好點點頭，假裝有跟上。</p><p class="ans">陪妳的是一位女性老師，也是兩個孩子的媽媽。用平常講話的方式問我就好，同一題問三次也可以。</p></div>
     <div><i aria-hidden="true">😮‍💨</i><h3>「我哪有時間慢慢學？」</h3><p>要接小孩，個案又排得很滿。落後一堂，就不好意思再回去了。</p><p class="ans">一對一的時間跟妳約，照妳的節奏走。每堂都有錄影，忘記了就回頭再看一次。</p></div>
     <div><i aria-hidden="true">😟</i><h3>「學了，真的用得到嗎？」</h3><p>跟著範例做完一遍，回到自己的工作，還是不知道從哪裡開始。</p><p class="ans">從第一堂開始，用的都是妳自己的工作。妳做按摩，就做妳的預約頁；妳帶女人圈，就做妳的報名表。</p></div>
   </div>
+  <div class="chat"><p><b>有哪一句，剛好是妳心裡的話嗎？</b><span>免費，約 30 分鐘。聊完不上課，也沒關係。</span></p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">先跟欣妙免費聊聊</a></div>
 </div></section>
 
 <section class="voices" id="voices"><div class="in">
@@ -224,6 +240,20 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
     <p>「真的有品牌陪產的感覺，讓我也感受到原來品牌的創立也可以用懷孕待產的心情去陪著品牌慢慢孵育出來。」<span>一位學員</span></p>
     <p>「謝謝欣妙的溫暖正能量和專業的耐心教導。」<span>Victoria</span></p>
   </div>
+</div></section>
+
+<section class="agent" id="agent"><div class="in">
+  <h2><span class="nb">「我只會跟 AI 聊天，</span><span class="nb">AI Agent 是什麼？」</span></h2>
+  <p class="lead">對話式 AI 是妳問、它答。AI Agent 會自己動手：打開妳的檔案、使用工具，把好幾個步驟一路做完，再交給妳看。</p>
+  <p class="task">同一件事：課後寫信給每位學員</p>
+  <div class="vs">
+    <div><h3>對話式 AI</h3><ol><li class="me"><small>妳</small>打開名單，複製一個人的資料</li><li class="me"><small>妳</small>貼給 AI，請它寫信</li><li class="ai"><small>AI</small>寫好一封</li><li class="me"><small>妳</small>貼到信箱，換下一個人，再來一次</li></ol></div>
+    <div class="hi"><h3>AI Agent</h3><ol><li class="me"><small>妳</small>說一句「幫我寫課後信」</li><li class="ai"><small>AI</small>自己打開名單</li><li class="ai"><small>AI</small>替每個人寫好一封，放進草稿匣</li><li class="me"><small>妳</small>看過，按寄出</li></ol></div>
+  </div>
+  <h3 class="diff">效率真的差很多嗎？</h3>
+  <p class="dt">要看妳拿它做什麼。只是問一個問題，兩種差不多。每週都要重複做、要跨好幾個地方的事，差別才會出來。</p>
+  <p class="dt">「原本以前可能都要花半天的時間去做，現在只需要很短的時間就能完成」<span>亦寧，團體班學員</span></p>
+  <div class="chat"><p><b>妳的工作用不用得到 Agent？說給我聽，我們一起看。</b><span>免費，約 30 分鐘。聊完不上課，也沒關係。</span></p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">先跟欣妙免費聊聊</a></div>
 </div></section>
 
 <section class="make"><div class="in">
@@ -272,6 +302,7 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
     <div class="pan" role="tabpanel" id="bp4" aria-labelledby="bt4"><h4>交代一句，它去做</h4><ul><li>研究員：自己查資料，附上出處</li><li>每天早上備好當天要用的東西</li><li>一句話，把錄音變成逐字稿、重點和貼文</li></ul></div>
   </div>
   <p class="note">這些都是舉例。真正做什麼，免費聊的那 30 分鐘我們一起決定。如果妳想做的比四堂課還大，也先跟我說，我們再一起想怎麼分段做。</p>
+  <div class="chat"><p><b>看完還是不知道選哪一個，很正常。</b><span>免費，約 30 分鐘。聊完不上課，也沒關係。</span></p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">先跟欣妙免費聊聊</a></div>
 </div></section>
 
 <section class="jan" id="jan"><div class="in">
@@ -291,6 +322,7 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
     <div><h3>一對一</h3><ul><li>四堂都只有妳和我，時間跟妳約，每堂 90 分鐘</li><li>適合有個案隱私、或時間不固定的妳</li></ul></div>
   </div>
   <p class="fine">另外需要自付 Claude 付費方案（從 Pro 開始，約 US$20／月）。如果要接金流，平台費用也另計。</p>
+  <div class="chat"><p><b>先不用決定要不要上課。</b><span>免費，約 30 分鐘。聊完不上課，也沒關係。</span></p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">先聊聊再說</a></div>
 </div></section>
 
 <section class="qa"><div class="in">
@@ -315,6 +347,7 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
     <a href="https://oracle-cards-tfl.netlify.app/" target="_blank" rel="noopener"><span class="win"><span class="view"><img src="works/yuwen2.jpg" alt="郁文的作品：女子的市，大地神諭卡" width="720" height="450" loading="lazy"></span><em>進去逛逛</em></span><b>郁文</b><span>女子的市，大地神諭卡</span></a>
     <a href="https://rent-space.kumudsfreqs.live" target="_blank" rel="noopener"><span class="win long"><span class="view"><img src="works/chenti5-long.jpg" alt="Chenti的作品：士林療癒空間的租借網站" width="640" height="725" loading="lazy"></span><em>進去逛逛</em></span><b>Chenti</b><span>士林療癒空間的租借網站</span></a>
   </div>
+  <div class="chat"><p><b>妳心裡也有一個想做的東西嗎？</b><span>免費，約 30 分鐘。聊完不上課，也沒關係。</span></p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">說給欣妙聽</a></div>
 </div></section>
 
 <section class="why" id="why"><div class="in">
@@ -332,9 +365,11 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
 
 <section class="end"><div class="in">
   <h2>先聊聊，再決定</h2>
-  <p>填一份申請，我們約 30 分鐘免費對談。聊完覺得不適合，也沒關係。</p>
-  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">填申請</a>
+  <p>不用先準備什麼，也不用先弄懂 AI。帶著妳的擔心或一個小小的想法來，我們免費聊 30 分鐘。聊完覺得不適合，也沒關係。</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">約欣妙免費聊聊</a>
+  <p class="how">按下去是一份申請表，填好之後，我會跟妳約時間。</p>
 </div></section>
+<a class="float" href="https://docs.google.com/forms/d/e/1FAIpQLSfuBdFMzdau5tQSvB5m1k6kwiQR8xWo0WWyO-ocx0BtgZ8hjw/viewform">先跟欣妙免費聊聊</a>
 <footer>欣妙在陪你・Birth with Milliya　<a href="https://line.me/R/ti/p/@859uhxmv">LINE @birthwithmilliya</a></footer>
 <script>
 (function(){
@@ -391,6 +426,16 @@ footer{padding:34px 20px;text-align:center;font-size:15px;color:var(--soft)}
     });
     k.classList.add('on');sel(0);
   });
+})();
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  // 右下角的免費聊聊：畫面上已經有按鈕時就先收起來
+  var f=document.querySelector('.float'),on=new Set();
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on.add(e.target):on.delete(e.target)});f.classList.toggle('up',!on.size)});
+  [].forEach.call(document.querySelectorAll('.hero,.chat,.jan .btn,.end,footer'),function(x){o.observe(x)});
+  var v=document.querySelector('.vs'),q=new IntersectionObserver(function(es){if(es[0].isIntersecting){v.classList.add('play');q.disconnect()}},{threshold:.35});q.observe(v);
 })();
 </script>
 </body></html>
