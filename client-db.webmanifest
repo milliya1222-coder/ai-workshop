@@ -1,0 +1,9 @@
+{
+  "name": "我的個案資料庫",
+  "short_name": "個案資料庫",
+  "start_url": "client-db.html",
+  "display": "standalone",
+  "background_color": "#F7F1E8",
+  "theme_color": "#A84A28",
+  "icons": [{ "src": "logo.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的個案資料庫（離線可用）</title>
+<link rel="manifest" href="client-db.webmanifest">
+<meta name="theme-color" content="#A84A28">
+<style>
+  :root{--bg:#F7F1E8;--card:#FBF7F0;--accent:#A84A28;--dark:#3A2E26;--tan:#D9BC94;--line:#E4D6C1;--muted:#6B5848}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:var(--bg);color:var(--dark);line-height:1.6;padding:16px;max-width:880px;margin:0 auto}
+  h1{font-size:1.35rem;margin:6px 0 2px}
+  .sub{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:1.4rem;color:var(--accent)}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  input,select,textarea,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:9px 12px;background:#fff;color:var(--dark)}
+  .bar input{flex:1;min-width:140px}
+  button{cursor:pointer;background:var(--accent);color:#fff;border:none}
+  button.ghost{background:var(--card);color:var(--dark);border:1px solid var(--line)}
+  button.danger{background:#fff;color:#a33;border:1px solid #e3b5b5}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+  .row .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .row .name{font-weight:600}
+  .row .meta{color:var(--muted);font-size:.86rem;margin-top:2px}
+  .tag{font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .tag.paid{background:#e7f1e3;border-color:#bcd7b3}.tag.unpaid{background:#f8e5df;border-color:#e6b9ab}.tag.part{background:#f7efd8;border-color:#e3d19b}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+  dialog{border:none;border-radius:18px;padding:20px;width:min(520px,94vw);background:var(--bg);color:var(--dark)}
+  dialog::backdrop{background:rgba(58,46,38,.45)}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 3px}
+  dialog input,dialog select,dialog textarea{width:100%}
+  textarea{min-height:70px;resize:vertical}
+  .acts{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+  .note{margin-top:18px;font-size:.82rem;color:var(--muted);background:var(--card);border:1px dashed var(--tan);border-radius:12px;padding:10px 12px}
+  #off{font-size:.78rem;color:var(--muted)}
+</style></head><body>
+<h1>我的個案資料庫</h1>
+<p class="sub">資料只存在這台裝置的瀏覽器裡，不會上傳。沒有網路也能用。 <span id="off"></span></p>
+
+<div class="stats">
+  <div class="stat"><b id="sAll">0</b><span>全部</span></div>
+  <div class="stat"><b id="sUn">0</b><span>未付款</span></div>
+  <div class="stat"><b id="sPart">0</b><span>部分付款</span></div>
+  <div class="stat"><b id="sUp">0</b><span>待約時間</span></div>
+</div>
+
+<div class="bar">
+  <input id="q" type="search" placeholder="搜尋稱呼、需求、備註…">
+  <select id="f"><option value="">全部付款狀態</option><option>未付</option><option>部分付款</option><option>已付</option></select>
+  <button id="add">＋ 新增</button>
+</div>
+<div class="bar">
+  <button class="ghost" id="exp">匯出 CSV（備份）</button>
+  <button class="ghost" id="impB">匯入 CSV</button>
+  <input type="file" id="imp" accept=".csv,text/csv" hidden>
+</div>
+
+<div class="list" id="list"></div>
+
+<div class="note">💾 <b>記得定期「匯出 CSV」備份</b>。清除瀏覽器資料、換手機或換電腦，資料就不會跟著走。匯出的 CSV 可以直接用 Excel 或 Google 試算表打開，也能再匯入回來。</div>
+
+<dialog id="dlg"><form method="dialog" id="form">
+  <h2 id="dt" style="font-size:1.15rem">新增</h2>
+  <label>稱呼</label><input name="name" required>
+  <label>聯絡方式（LINE 或 Email）</label><input name="contact">
+  <label>來源（怎麼找到妳的）</label><input name="source">
+  <label>需求（一兩句話，不放敏感細節）</label><textarea name="need"></textarea>
+  <label>預約時間</label><input name="when" type="datetime-local">
+  <label>方案</label><input name="plan">
+  <label>付款狀態</label><select name="pay"><option>未付</option><option>部分付款</option><option>已付</option></select>
+  <label>備註</label><textarea name="note"></textarea>
+  <div class="acts">
+    <button type="button" class="danger" id="del">刪除</button>
+    <span><button type="button" class="ghost" id="cancel">取消</button> <button type="submit" id="save">儲存</button></span>
+  </div>
+</form></dialog>
+
+<script>
+(function(){
+  var KEY='clientdb_v1', F=['name','contact','source','need','when','plan','pay','note'];
+  var H={name:'稱呼',contact:'聯絡方式',source:'來源',need:'需求',when:'預約時間',plan:'方案',pay:'付款狀態',note:'備註'};
+  var data=[]; try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
+  var $=function(i){return document.getElementById(i)}, cur=null;
+  function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function render(){
+    var q=$('q').value.trim().toLowerCase(), f=$('f').value;
+    var rows=data.filter(function(r){
+      if(f&&r.pay!==f) return false;
+      return !q||F.some(function(k){return String(r[k]||'').toLowerCase().indexOf(q)>-1});
+    }).sort(function(a,b){return (b.when||'').localeCompare(a.when||'')});
+    $('sAll').textContent=data.length;
+    $('sUn').textContent=data.filter(function(r){return r.pay==='未付'}).length;
+    $('sPart').textContent=data.filter(function(r){return r.pay==='部分付款'}).length;
+    $('sUp').textContent=data.filter(function(r){return !r.when}).length;
+    $('list').innerHTML=rows.length?rows.map(function(r){
+      var c=r.pay==='已付'?'paid':r.pay==='部分付款'?'part':'unpaid';
+      return '<div class="row" data-id="'+r.id+'"><div class="top"><span class="name">'+esc(r.name)+'</span><span class="tag '+c+'">'+esc(r.pay)+'</span></div>'+
+        '<div class="meta">'+esc(r.when?r.when.replace('T',' '):'尚未約時間')+(r.plan?' ・ '+esc(r.plan):'')+(r.contact?' ・ '+esc(r.contact):'')+'</div>'+
+        (r.need?'<div class="meta">'+esc(r.need)+'</div>':'')+'</div>';
+    }).join(''):'<div class="empty">還沒有資料。按「＋ 新增」開始 🌱</div>';
+  }
+  function open(id){
+    cur=id; var r=data.find(function(x){return x.id===id})||{pay:'未付'};
+    $('dt').textContent=id?'編輯':'新增'; $('del').style.display=id?'':'none';
+    F.forEach(function(k){$('form').elements[k].value=r[k]||(k==='pay'?'未付':'')});
+    $('dlg').showModal();
+  }
+  $('add').onclick=function(){open(null)};
+  $('list').onclick=function(e){var el=e.target.closest('.row'); if(el) open(el.dataset.id)};
+  $('cancel').onclick=function(){$('dlg').close()};
+  $('form').onsubmit=function(){
+    var o={}; F.forEach(function(k){o[k]=$('form').elements[k].value.trim()});
+    if(cur){var i=data.findIndex(function(x){return x.id===cur}); o.id=cur; data[i]=o}
+    else{o.id='r'+Date.now()+Math.floor(Math.random()*1000); data.push(o)}
+    save(); render();
+  };
+  $('del').onclick=function(){ if(confirm('確定刪除這一筆？')){data=data.filter(function(x){return x.id!==cur}); save(); render(); $('dlg').close()} };
+  $('q').oninput=render; $('f').onchange=render;
+
+  function csvCell(v){v=String(v==null?'':v); return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  $('exp').onclick=function(){
+    var lines=[F.map(function(k){return H[k]}).join(',')].concat(data.map(function(r){return F.map(function(k){return csvCell(r[k])}).join(',')}));
+    var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='個案資料庫_'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); a.remove();
+  };
+  function parseCSV(t){
+    var rows=[],r=[],c='',q=false; t=t.replace(/^\ufeff/,'');
+    for(var i=0;i<t.length;i++){var ch=t[i];
+      if(q){ if(ch==='"'){ if(t[i+1]==='"'){c+='"';i++} else q=false } else c+=ch }
+      else if(ch==='"') q=true;
+      else if(ch===','){r.push(c);c=''}
+      else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n') i++; r.push(c);c=''; rows.push(r); r=[] }
+      else c+=ch }
+    if(c!==''||r.length){r.push(c);rows.push(r)}
+    return rows.filter(function(x){return x.some(function(y){return y!==''})});
+  }
+  $('impB').onclick=function(){$('imp').click()};
+  $('imp').onchange=function(e){
+    var f=e.target.files[0]; if(!f) return; var rd=new FileReader();
+    rd.onload=function(){
+      var rows=parseCSV(rd.result); if(rows.length<2){alert('這個檔案裡沒有資料');return}
+      var idx={}; rows[0].forEach(function(h,i){F.forEach(function(k){if(H[k]===h.trim()) idx[k]=i})});
+      if(idx.name==null){alert('找不到「稱呼」欄，請用本頁匯出的 CSV 格式');return}
+      var add=rows.slice(1).map(function(r){var o={}; F.forEach(function(k){o[k]=idx[k]!=null?(r[idx[k]]||'').trim():''}); if(!o.pay) o.pay='未付'; o.id='r'+Date.now()+Math.floor(Math.random()*100000); return o}).filter(function(o){return o.name});
+      if(confirm('要匯入 '+add.length+' 筆嗎？（會加在現有資料後面）')){data=data.concat(add); save(); render()}
+      e.target.value='';
+    };
+    rd.readAsText(f,'utf-8');
+  };
+  render();
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    navigator.serviceWorker.register('client-db-sw.js').then(function(){$('off').textContent='・已可離線使用'}).catch(function(){});
+  }
+})();
+</script></body></html>

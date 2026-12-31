@@ -57,6 +57,7 @@
       <li>建一張 <b>客戶／個案資料庫</b>（Google 試算表），接上第 2 堂的表單</li>
       <li>設好 <b>預約</b> 的路，寫好 <b>付款說明</b></li>
       <li>用 <b>手機遙控</b> 電腦，請它讀資料庫、回答問題</li>
+      <li>進階：做一個<b>離線也能用的資料庫 App</b></li>
       <li>（加碼）認識 <b>Codex</b></li>
     </ul>
     <p class="fin">帶走：一張能用的資料庫、一條預約收款的路、一支手機遙控器。</p>
@@ -156,6 +157,45 @@
     <p>③ 用手機相機掃，點開連結，手機就和電腦在同一個對話裡了。想確認有沒有接上，叫它顯示電腦的名字，出現的是妳家電腦就對了。</p>
     <div class="why">📱 手機、iPad、平板都可以當遙控器。想看一步一步的圖解 →
     <a href="remote-guide.html">圖文教學</a></div>
+  </div>
+
+  <h2>// 進階：離線也能管理的資料庫 App</h2>
+
+  <div class="intro">
+    <p>Google 試算表是<strong>線上</strong>的資料庫，要有網路。現在我們再做一個<strong>離線也能用</strong>的版本：一個 App，在手機或電腦上打開就能新增、搜尋、改付款狀態，沒有網路也行。</p>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">10</div><h3>先玩玩看範例</h3></div>
+    <p>這是一個做好的範例，可以新增、編輯、搜尋、篩選付款狀態，也能匯出和匯入 CSV：</p>
+    <p style="margin:10px 0"><a href="client-db.html"><b>👉 打開「個案資料庫」範例 App</b></a></p>
+    <div class="tip">範例<b>裡面沒有任何資料</b>。妳輸入的資料只存在<b>妳這台裝置的瀏覽器</b>，不會上傳到任何地方。手機可以「加到主畫面」，像 App 一樣打開。</div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">11</div><h3>請它做一個「妳自己的」版本</h3></div>
+    <p>把前面定好的欄位，做成妳自己的離線 App：</p>
+    <div class="prompt"><span class="tag">複製貼進去</span>請根據我剛剛定好的資料庫欄位，幫我做一個可以離線使用的個案資料庫網頁 App（單一個 HTML 檔，index.html）。
+要有：新增、編輯、刪除、搜尋、依付款狀態篩選、上方顯示統計（總數、未付款、待約時間）。
+資料只存在這個瀏覽器裡（localStorage 或 IndexedDB），不要上傳到任何地方。
+要有「匯出 CSV」和「匯入 CSV」，匯出的檔案要能用 Excel 和 Google 試算表打開。
+風格溫暖柔和、手機上也好用。做好後用瀏覽器打開給我看。</div>
+    <div class="say">
+      <span>字再大一點</span>
+      <span>加一個「下次追蹤日」欄位</span>
+      <span>未付款的用紅色標出來</span>
+      <span>加一頁「本週要聯絡的人」</span>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="h"><div class="n">12</div><h3>怎麼跟線上的 Google 試算表搭配</h3></div>
+    <p>兩邊用 <b>CSV</b> 互通：</p>
+    <ul style="margin:6px 0 6px 20px;line-height:1.9">
+      <li>App 裡按<b>「匯出 CSV」</b>→ 上傳到 Google 試算表，就是線上備份</li>
+      <li>試算表<b>「檔案 → 下載 → CSV」</b>→ 在 App 按<b>「匯入 CSV」</b>，就能帶進離線版</li>
+    </ul>
+    <div class="warn"><b>💾 離線版的資料存在這台裝置的瀏覽器裡</b>，換手機、換電腦、或清除瀏覽器資料，資料就不會跟著走。請固定<b>每週匯出一次 CSV 備份</b>，放在妳自己的雲端硬碟。真實個案資料，請只放在妳自己的裝置與帳號。</div>
   </div>
 
   <h2>// 加碼：認識 Codex</h2>
